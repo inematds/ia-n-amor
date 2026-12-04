@@ -21,3 +21,4 @@
 - 2026-12-04 · Nei: 'a música ficou alta' → musica_vol 1.9 (meio-termo); A1 Michele msg 2231, Amanda msg 2232. Pergunta do Nei sobre trocar o CTA (2027 / 'aprenda IA sem perder o amor' / 'educação com valor e amor').
 - 2026-12-04 04h · Nei: 'na metade, quando ela cheira o bolo, a música sobe muito' → trilha.nivelar() (rampa máx 4 dB + 1 na cartela); A1 Michele/Amanda remontados (antigos em obra/a1-receita-*/v1/) e reenviados ao v3. Aguarda OK/escolha da voz.
 - 2026-12-04 · Nei: CTA 4 'pode ser incluído atrás sem voz, só a mensagem limpa' → final.cta '2027: aprenda IA sem perder o amor.' nos 12 specs; segmento cta.mp4 (3,8 s) sem voz. A1 Michele msg 2243, Amanda msg 2244. Música nivelada (−28,7 → −24,1 dB entre 1ª cena e clímax). Falta: escolha da voz.
+- 04/12 04:58 · lote 16:9: A1–A3, B1–B3, C1–C3 prontos (folhas conferidas; Kling teve 'too many requests' e o retry resolveu). Faltam D1–D3 16:9 e os 12 em 9:16.

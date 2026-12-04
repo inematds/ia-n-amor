@@ -72,6 +72,29 @@ def imagem(dest, prompt, refs=None, size='1312x736', tentativas=6):
     return None
 
 
+COTA = Path(os.environ.get('AGNES_COTA', Path(__file__).resolve().parent.parent.parent / 'obra' / '.agnes-cota'))
+
+
+class _vez:
+    """Fila entre processos: com a cota do dia esgotada, um pedido de vídeo a cada 5 min (lock + carimbo)."""
+    def __enter__(self):
+        import fcntl
+        self.f = open(str(COTA) + '.lock', 'a+')
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        if COTA.exists() and COTA.read_text().strip() == time.strftime('%Y-%m-%d'):
+            ult = Path(str(COTA) + '.ultimo')
+            falta = (float(ult.read_text()) + 305 - time.time()) if ult.exists() else 0
+            if falta > 0:
+                time.sleep(falta)
+        return self
+
+    def __exit__(self, *a):
+        import fcntl
+        Path(str(COTA) + '.ultimo').write_text(str(time.time()))
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
 def clipe(dest, primeiro, prompt, ultimo=None, segundos=5, aspecto='16:9', tentativas=8):
     """Anima uma imagem (e opcionalmente chega na segunda). Devolve o caminho ou None."""
     body = {'model': VIDEO_MODEL, 'prompt': prompt, 'mode': 'keyframe',
@@ -81,13 +104,21 @@ def clipe(dest, primeiro, prompt, ultimo=None, segundos=5, aspecto='16:9', tenta
     if ultimo:
         body['last_frame'] = data_uri(ultimo)
     vid = None
-    for t in range(1, tentativas + 1):
+    t = q = 0
+    while t < tentativas and q < 80:  # 80 x 5 min = ~6,5 h de fila com a cota esgotada
+        t += 1
         try:
-            d = _req(VID_API, body, timeout=300)
+            with _vez():
+                d = _req(VID_API, body, timeout=300)
             vid = d.get('id') or d.get('task_id') or d.get('video_id')
             break
         except urllib.error.HTTPError as e:
-            print(f'    HTTP {e.code}: {e.read()[:120].decode(errors="ignore")}', flush=True)
+            msg = e.read()[:300].decode(errors="ignore")
+            print(f'    HTTP {e.code}: {msg[:120]}', flush=True)
+            if e.code == 429 and 'quota' in msg:  # cota do dia acabou: 1 pedido a cada 5 min, sem desistir
+                COTA.write_text(time.strftime('%Y-%m-%d'))
+                t, q = t - 1, q + 1
+                continue
             time.sleep(70 if e.code == 429 else 30 * t)
         except Exception as e:
             print(f'    erro: {str(e)[:90]}', flush=True)
