@@ -352,7 +352,7 @@
   /* ia-n-amor: 6 vídeos 16:9 */
   .videos6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
   .vid{margin:0}
-  .vid a,.vid .caixa{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .vid>a,.vid .caixa{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
   .vid img{width:100%;height:100%;object-fit:cover;display:block}
   .vid .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
   .vid .breve{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--txt);font:600 .78rem Sora,sans-serif;padding:.3em .6em;border-radius:6px}
@@ -648,22 +648,28 @@
 <!-- ========== VÍDEOS ========== -->
 <section id="video"><div class="wrap">
   <p class="kicker">Videos</p>
-  <h2>Los 6 comerciales</h2>
-  <p class="sub">Tres sobre lo que la IA no sabe. Tres sobre lo que ella ayudó a alguien a hacer.</p>
+  <h2>Los 12 comerciales</h2>
+  <p class="sub">Cuatro series de tres: lo que la IA no sabe, la IA como puente, el amor joven y la adrenalina. Cada una en 16:9 y en 9:16.</p>
   <div class="videos6">
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-a1-receita.jpg" alt="" loading="lazy"><span class="breve">Pronto en YouTube</span></span><figcaption><b>A1</b> La receta de la abuela</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-a2-arquibancada.jpg" alt="" loading="lazy"><span class="breve">Pronto en YouTube</span></span><figcaption><b>A2</b> La tribuna</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-a3-desembarque.jpg" alt="" loading="lazy"><span class="breve">Pronto en YouTube</span></span><figcaption><b>A3</b> El desembarque</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-b1-carta.jpg" alt="" loading="lazy"><span class="breve">Pronto en YouTube</span></span><figcaption><b>B1</b> La carta al padre</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-b2-confeitaria.jpg" alt="" loading="lazy"><span class="breve">Pronto en YouTube</span></span><figcaption><b>B2</b> La pastelería de Dona Cida</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-b3-bilhete.jpg" alt="" loading="lazy"><span class="breve">Pronto en YouTube</span></span><figcaption><b>B3</b> La primera nota de Seu Antônio</figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=fKPmwJakQx0" target="_blank" rel="noopener" aria-label="La receta de la abuela (YouTube)"><img src="../assets/thumb-a1-receita.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>A1</b> La receta de la abuela · <a href="https://www.youtube.com/watch?v=nfKdYiXJCbE" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=fXlYqCZRZWE" target="_blank" rel="noopener" aria-label="La tribuna (YouTube)"><img src="../assets/thumb-a2-arquibancada.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>A2</b> La tribuna · <a href="https://www.youtube.com/watch?v=e9hK4AnVnDY" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=YbiB9r2FcZ8" target="_blank" rel="noopener" aria-label="El desembarque (YouTube)"><img src="../assets/thumb-a3-desembarque.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>A3</b> El desembarque · <a href="https://www.youtube.com/watch?v=SwomYF0pzrY" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=QyFMpKpZDNo" target="_blank" rel="noopener" aria-label="La carta al padre (YouTube)"><img src="../assets/thumb-b1-carta.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>B1</b> La carta al padre · <a href="https://www.youtube.com/watch?v=d2_WElYlbk0" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=oTiNKtWxxMs" target="_blank" rel="noopener" aria-label="La pastelería de Dona Cida (YouTube)"><img src="../assets/thumb-b2-confeitaria.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>B2</b> La pastelería de Dona Cida · <a href="https://www.youtube.com/watch?v=NgmNhJFyERE" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=PkkaQt5NIfM" target="_blank" rel="noopener" aria-label="La primera nota de Seu Antônio (YouTube)"><img src="../assets/thumb-b3-bilhete.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>B3</b> La primera nota de Seu Antônio · <a href="https://www.youtube.com/watch?v=evmz17suVT0" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=EflG9qNEuDA" target="_blank" rel="noopener" aria-label="El primer amor (YouTube)"><img src="../assets/thumb-c1-primeiro-amor.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>C1</b> El primer amor · <a href="https://www.youtube.com/watch?v=JJ102iFNMaI" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=pegMBa5FThw" target="_blank" rel="noopener" aria-label="Amor no correspondido (YouTube)"><img src="../assets/thumb-c2-nao-correspondido.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>C2</b> Amor no correspondido · <a href="https://www.youtube.com/watch?v=1jgC-lq1wew" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=DRHDWpP7W6k" target="_blank" rel="noopener" aria-label="Celos (YouTube)"><img src="../assets/thumb-c3-ciume.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>C3</b> Celos · <a href="https://www.youtube.com/watch?v=_eWxTF2-JPI" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=svxrKTOE5eY" target="_blank" rel="noopener" aria-label="La cima (YouTube)"><img src="../assets/thumb-d1-cume.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>D1</b> La cima · <a href="https://www.youtube.com/watch?v=dEeLgW7dzn0" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=w8GqEO3ih5Q" target="_blank" rel="noopener" aria-label="El primer salto (YouTube)"><img src="../assets/thumb-d2-salto.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>D2</b> El primer salto · <a href="https://www.youtube.com/watch?v=vl9mT3laiVU" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=AlGe3pbYV48" target="_blank" rel="noopener" aria-label="La ola (YouTube)"><img src="../assets/thumb-d3-onda.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>D3</b> La ola · <a href="https://www.youtube.com/watch?v=OcERUcCvBXY" target="_blank" rel="noopener">Versión vertical (móvil)</a></figcaption></figure>
   </div>
 </div></section>
 
 <!-- ========== MEDIDO ========== -->
 <section id="prova"><div class="wrap">
   <p class="kicker">Medido</p>
-  <h2>Lo que costó hacer los 6</h2>
+  <h2>Lo que costó hacer los 6 primeros</h2>
   <div class="numeros">
     <div class="numero"><b>6</b><span>comerciales de 30 a 36 segundos, en alta definición y con el volumen que YouTube y las redes reproducen sin bajarlo.</span></div>
     <div class="numero"><b>760</b><span>créditos de Kling en 17 escenas con rostro: cerca de 8 créditos por segundo de video.</span></div>

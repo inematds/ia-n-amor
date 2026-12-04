@@ -352,7 +352,7 @@
   /* ia-n-amor: 6 vídeos 16:9 */
   .videos6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
   .vid{margin:0}
-  .vid a,.vid .caixa{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .vid>a,.vid .caixa{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
   .vid img{width:100%;height:100%;object-fit:cover;display:block}
   .vid .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
   .vid .breve{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--txt);font:600 .78rem Sora,sans-serif;padding:.3em .6em;border-radius:6px}
@@ -648,22 +648,28 @@
 <!-- ========== VÍDEOS ========== -->
 <section id="video"><div class="wrap">
   <p class="kicker">Videos</p>
-  <h2>The 6 commercials</h2>
-  <p class="sub">Three about what AI doesn't know. Three about what it helped someone do.</p>
+  <h2>The 12 commercials</h2>
+  <p class="sub">Four series of three: what AI doesn't know, AI as a bridge, young love, and adrenaline. Each one in 16:9 and 9:16.</p>
   <div class="videos6">
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-a1-receita.jpg" alt="" loading="lazy"><span class="breve">Coming soon on YouTube</span></span><figcaption><b>A1</b> Grandma's recipe</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-a2-arquibancada.jpg" alt="" loading="lazy"><span class="breve">Coming soon on YouTube</span></span><figcaption><b>A2</b> The stands</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-a3-desembarque.jpg" alt="" loading="lazy"><span class="breve">Coming soon on YouTube</span></span><figcaption><b>A3</b> The arrivals gate</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-b1-carta.jpg" alt="" loading="lazy"><span class="breve">Coming soon on YouTube</span></span><figcaption><b>B1</b> The letter to dad</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-b2-confeitaria.jpg" alt="" loading="lazy"><span class="breve">Coming soon on YouTube</span></span><figcaption><b>B2</b> Dona Cida's bakery</figcaption></figure>
-    <figure class="vid"><span class="caixa"><img src="../assets/thumb-b3-bilhete.jpg" alt="" loading="lazy"><span class="breve">Coming soon on YouTube</span></span><figcaption><b>B3</b> Seu Antônio's first note</figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=fKPmwJakQx0" target="_blank" rel="noopener" aria-label="Grandma's recipe (YouTube)"><img src="../assets/thumb-a1-receita.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>A1</b> Grandma's recipe · <a href="https://www.youtube.com/watch?v=nfKdYiXJCbE" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=fXlYqCZRZWE" target="_blank" rel="noopener" aria-label="The stands (YouTube)"><img src="../assets/thumb-a2-arquibancada.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>A2</b> The stands · <a href="https://www.youtube.com/watch?v=e9hK4AnVnDY" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=YbiB9r2FcZ8" target="_blank" rel="noopener" aria-label="The arrivals gate (YouTube)"><img src="../assets/thumb-a3-desembarque.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>A3</b> The arrivals gate · <a href="https://www.youtube.com/watch?v=SwomYF0pzrY" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=QyFMpKpZDNo" target="_blank" rel="noopener" aria-label="The letter to dad (YouTube)"><img src="../assets/thumb-b1-carta.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>B1</b> The letter to dad · <a href="https://www.youtube.com/watch?v=d2_WElYlbk0" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=oTiNKtWxxMs" target="_blank" rel="noopener" aria-label="Dona Cida's bakery (YouTube)"><img src="../assets/thumb-b2-confeitaria.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>B2</b> Dona Cida's bakery · <a href="https://www.youtube.com/watch?v=NgmNhJFyERE" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=PkkaQt5NIfM" target="_blank" rel="noopener" aria-label="Seu Antônio's first note (YouTube)"><img src="../assets/thumb-b3-bilhete.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>B3</b> Seu Antônio's first note · <a href="https://www.youtube.com/watch?v=evmz17suVT0" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=EflG9qNEuDA" target="_blank" rel="noopener" aria-label="First love (YouTube)"><img src="../assets/thumb-c1-primeiro-amor.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>C1</b> First love · <a href="https://www.youtube.com/watch?v=JJ102iFNMaI" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=pegMBa5FThw" target="_blank" rel="noopener" aria-label="Unrequited love (YouTube)"><img src="../assets/thumb-c2-nao-correspondido.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>C2</b> Unrequited love · <a href="https://www.youtube.com/watch?v=1jgC-lq1wew" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=DRHDWpP7W6k" target="_blank" rel="noopener" aria-label="Jealousy (YouTube)"><img src="../assets/thumb-c3-ciume.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>C3</b> Jealousy · <a href="https://www.youtube.com/watch?v=_eWxTF2-JPI" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=svxrKTOE5eY" target="_blank" rel="noopener" aria-label="The summit (YouTube)"><img src="../assets/thumb-d1-cume.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>D1</b> The summit · <a href="https://www.youtube.com/watch?v=dEeLgW7dzn0" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=w8GqEO3ih5Q" target="_blank" rel="noopener" aria-label="The first jump (YouTube)"><img src="../assets/thumb-d2-salto.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>D2</b> The first jump · <a href="https://www.youtube.com/watch?v=vl9mT3laiVU" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
+    <figure class="vid"><a href="https://www.youtube.com/watch?v=AlGe3pbYV48" target="_blank" rel="noopener" aria-label="The wave (YouTube)"><img src="../assets/thumb-d3-onda.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></a><figcaption><b>D3</b> The wave · <a href="https://www.youtube.com/watch?v=OcERUcCvBXY" target="_blank" rel="noopener">Vertical version (mobile)</a></figcaption></figure>
   </div>
 </div></section>
 
 <!-- ========== MEDIDO ========== -->
 <section id="prova"><div class="wrap">
   <p class="kicker">Measured</p>
-  <h2>What it cost to make the 6</h2>
+  <h2>What it cost to make the first 6</h2>
   <div class="numeros">
     <div class="numero"><b>6</b><span>commercials of 30 to 36 seconds, in high definition and at the volume YouTube and social networks play without turning it down.</span></div>
     <div class="numero"><b>760</b><span>Kling credits across 17 scenes with faces: about 8 credits per second of video.</span></div>
