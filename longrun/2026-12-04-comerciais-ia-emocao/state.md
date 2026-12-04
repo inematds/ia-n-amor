@@ -18,3 +18,9 @@ python3 kit/motor/comercial.py kit/comerciais/a1-receita.json --ate montar
 
 ## 04/12 04h — ponto atual
 - Último: música nivelada e A1 Michele/Amanda reenviados ao v3. Esperando o Nei: OK do piloto, voz (Michele x Amanda) e CTA. Depois: os outros 11 e publicação.
+
+## 04/12 13h — publicado
+- 24 vídeos conferidos (folha, yuv420p, −14 LUFS) e no v3 (msgs 2314–2339). Fichas de prompt 9e054c4.
+- YouTube: lives1, lives3, lives4, lives7 completos; lives12 8/24 (limite diário); lives11 0/24 (OAuth vencido). Retomar: `obra/yt-publica3.sh` (pula o que já está em obra/logs/yt-links.txt).
+- Telegram INEMA.TDS t.me/c/2174331656/5762 · INEMA.NCIA t.me/c/2414677686/1220.
+- Guia com os 12 + links (4a9d656/5967010); portal aecfcf0. Revisor 7,5: miniaturas C1/C2/D1/D2 com personagem diferente do vídeo (sugestão pendente ao Nei).

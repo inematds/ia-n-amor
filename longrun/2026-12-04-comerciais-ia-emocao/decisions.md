@@ -12,3 +12,4 @@
 - Narração: voz local do Nei (Chatterbox 0.6/0.6), conferida por transcrição.
 - 04/12 · lote C+D: Kling antes = 1564.8
 - 04/12 (Nei) · Refação: "pode usar os antigos e fazer uma integração, apenas mais emocionante, com uma música melhor e talvez nas cenas a música mudando e a voz saíram melhor"; "a manchete a ia Vilao entra no topo e abaixo o texto digitado"; voz feminina pelo ElevenLabs ("quando usar o kling a voz usa o elevenlabs", "acho q a voz emocionou mais, uma voz feminina"); narração diz "inteligência artificial", nunca "IA". Antigos: reaproveitar clipes (sem Kling). Novos: C no Kling, D na Agnes ("faça os do amor jovem no kling e os de adrenalina no agnes todos também com prompts"). Publicação liberada ("pode publicar"), mas piloto refeito (A1) vai ao v3 antes do lote.
+- 2026-12-04 · Kling: saldo final 1028.8 (sem Kling novo nesta sessão)
