@@ -1,8 +1,23 @@
-# IA ≠ amor — o que a IA não pode fazer (e o que ela te ajuda a fazer)
+# IA não é amor — o que a IA não pode fazer (e o que ela te ajuda a fazer)
+
+[![IA não é amor](guia/assets/banner.jpg)](https://inematds.github.io/ia-n-amor/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 Seis comerciais emocionais feitos com IA (Agnes + Kling) sobre o limite da IA, e o kit aberto para você fazer os seus.
 
 **Guia (PT · EN · ES):** https://inematds.github.io/ia-n-amor/guia/ · Conteúdo aberto e gratuito do [INEMA.CLUB](https://inema.club).
+
+## O que é
+
+Um kit grátis com **6 comerciais de 30 a 36 segundos feitos com IA** e tudo o que os fez: os roteiros, os prompts e os programas.
+Três comerciais mostram o que a IA nunca vai saber (o cheiro da cozinha da vó, o grito do pai na arquibancada, seis anos de espera por um abraço).
+Três mostram o que ela ajudou alguém a ter coragem ou capacidade de fazer (a carta para o pai, a confeitaria, o primeiro bilhete).
+O guia explica também por que a "IA vilã" virou publicidade fácil e como usar esse contraste no seu projeto sem mentir.
+
+- **Roadmap (entender):** o [guia](https://inematds.github.io/ia-n-amor/guia/), com as 4 partes.
+- **Playbook (construir do zero):** [PLAYBOOK.md](PLAYBOOK.md).
+- **Kit (usar):** a pasta `kit/` deste repositório.
 
 ## A ideia
 
@@ -32,6 +47,16 @@ kit/
 Pré-requisitos: Python 3 + Pillow, ffmpeg (com libass), `AGNES_API_KEY` num `.env`, a CLI `kling`
 (`npm i -g @klingai/cli-global` + `kling login`), um TTS local com a sua voz (usamos o
 [inemavox](https://github.com/inematds) com Chatterbox) e uma música livre de direitos.
+
+## Instalação técnica
+
+Pré-requisitos (versões testadas), custo medido, a árvore de arquivos e cada passo com a sua conferência estão no [PLAYBOOK.md](PLAYBOOK.md). Resumo:
+
+- Python 3 com `numpy`, `scipy`, `Pillow`; `ffmpeg`; fontes Montserrat ExtraBold e DejaVu Sans.
+- Agnes: `AGNES_API_KEY=<SUA_CHAVE>` num `.env` na raiz (fora do git).
+- Kling: CLI oficial `kling` logada na sua assinatura (`kling login`).
+- Voz: [inemavox](https://github.com/inematds/inemavox) (Chatterbox + Whisper) com um wav da sua voz em `VOZ_REF`, ou as suas gravações em `obra/<id>/voz/`.
+- Teste sem IA: `cd kit/motor && python3 trilha.py /tmp/m.wav --seg 30` (gera 30 s de trilha).
 
 ## O processo, do início ao fim
 
