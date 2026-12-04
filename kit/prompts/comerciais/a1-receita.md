@@ -49,7 +49,7 @@ Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
 (reaproveitado do teste)
 ```
-Narração: “Mas a inteligência artificial não sabe o cheiro da cozinha da vó num domingo de manhã.”
+Narração: “Mas não sabe o cheiro da cozinha da vó no domingo.”
 
 ### Cena 3 · Kling (rosto e gesto) · referência: vo
 

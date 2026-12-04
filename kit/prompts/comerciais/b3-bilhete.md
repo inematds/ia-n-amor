@@ -91,7 +91,7 @@ Narração: “A inteligência artificial ensinou as letras. O que ele escreveu 
 
 Texto na tela: **A IA ensina as letras.** O amor é seu.
 
-Narração: “Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club.”
+Narração: “”
 
 ## 5. Montagem
 
