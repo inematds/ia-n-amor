@@ -188,7 +188,7 @@ def montar(s, D, saida):
         ms = int(a * 1000)
         am.append(f'[{n + j}:a]aresample=48000,adelay={ms}|{ms},apad[a{j}]')
     mi = n + len(vozes)
-    vol = s.get('musica_vol', 2.6)
+    vol = s.get('musica_vol', 1.9)
     am.append(f'[{mi}:a]aresample=48000,atrim=0:{total:.3f},volume={vol},'
               f'afade=t=out:st={total - 2.5:.3f}:d=2.5[mus]')
     # a música abaixa sozinha quando a voz fala e cresce nos respiros (sidechain)

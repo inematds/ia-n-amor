@@ -18,3 +18,4 @@
 - 2026-12-04 · guia no ar com correções de 2 revisores (notas 5 e 6, reprovados só pelos vídeos ainda não publicados); caminho só-celular; commit d1efb09. Falta: OK do Nei → publicar 6 vídeos → links no guia → revisor final.
 - 2026-12-04 · piloto novo A1 (voz Ana ElevenLabs, manchete, trilha arco, J-cut, sidechain) → v3 msg 2227; 32,7 s, −14,1 LUFS, yuv420p. Amostras de voz ana/amanda/michele → v3 msgs 2224–2226. Aguarda escolha da voz + OK do piloto antes dos 11 restantes.
 - 2026-12-04 · Nei: 'a ana não gostei; estou entre a amanda e a michele, a michele parece mais autêntica, a amanda meiga meio demais'; 'não vi no vídeo a música, ela é importante'. Música subida (musica_vol 2.6, sidechain suave). A1 Michele → v3 msg 2229, A1 Amanda → msg 2230.
+- 2026-12-04 · Nei: 'a música ficou alta' → musica_vol 1.9 (meio-termo); A1 Michele msg 2231, Amanda msg 2232. Pergunta do Nei sobre trocar o CTA (2027 / 'aprenda IA sem perder o amor' / 'educação com valor e amor').
