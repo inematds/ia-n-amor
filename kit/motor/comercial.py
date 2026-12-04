@@ -188,13 +188,13 @@ def montar(s, D, saida):
         ms = int(a * 1000)
         am.append(f'[{n + j}:a]aresample=48000,adelay={ms}|{ms},apad[a{j}]')
     mi = n + len(vozes)
-    vol = s.get('musica_vol', 0.8)
+    vol = s.get('musica_vol', 2.6)
     am.append(f'[{mi}:a]aresample=48000,atrim=0:{total:.3f},volume={vol},'
               f'afade=t=out:st={total - 2.5:.3f}:d=2.5[mus]')
     # a música abaixa sozinha quando a voz fala e cresce nos respiros (sidechain)
     am.append(''.join(f'[a{j}]' for j in range(len(vozes))) + f'amix=inputs={len(vozes)}:normalize=0,'
               f'atrim=0:{total:.3f},asplit=2[vz][vzc]')
-    am.append('[mus][vzc]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=650[musd]')
+    am.append('[mus][vzc]sidechaincompress=threshold=0.08:ratio=2:attack=60:release=500[musd]')
     am.append(f'[vz][musd]amix=inputs=2:normalize=0,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]')
     saida.parent.mkdir(parents=True, exist_ok=True)
     sh('ffmpeg', '-y', '-loglevel', 'error', *entradas, '-filter_complex', ';'.join(filtros + am),
