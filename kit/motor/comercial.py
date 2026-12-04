@@ -107,6 +107,9 @@ def gerar_graficos(s, D):
     ca = D / 'cartela.mp4'
     if not ca.exists():
         graficos.cartela(ca, s['final']['linha1'], s['final'].get('linha2', ''), LOGO, alvo(D, 'final', 4.5) + 0.8)
+    cta = s['final'].get('cta')
+    if cta and not (D / 'cta.mp4').exists():  # chamada limpa, sem voz, depois da cartela
+        graficos.cartela(D / 'cta.mp4', cta, '', LOGO, 3.8)
 
 
 def musica(s, D):
@@ -116,9 +119,10 @@ def musica(s, D):
     if m.exists():
         return
     t = s.get('trilha', {})
-    _, _, inicios, total = tempos(s, D)
+    segs, _, inicios, total = tempos(s, D)
+    fi = [k for k, _ in segs].index('final')
     # arco: a música muda a cada cena, acento em cada corte, pancada na cartela
-    trilha.arco(m, inicios[1:-1], inicios[-1], total, t.get('clima', 'esperanca'), t.get('tom', 0),
+    trilha.arco(m, inicios[1:fi], inicios[fi], total, t.get('clima', 'esperanca'), t.get('tom', 0),
                 t.get('bpm', 66), t.get('semente', 1))
 
 
@@ -133,6 +137,9 @@ def tempos(s, D):
     segs = [('chat', D / 'chat.mp4')] + [(c['id'], D / 'clip' / f"{c['id']}.mp4") for c in s['cenas']] \
         + [('final', D / 'cartela.mp4')]
     durs = [max(alvo(D, 'chat') + 0.4, voz.dur(D / 'chat.mp4'))] + [alvo(D, c['id']) for c in s['cenas']] + [voz.dur(D / 'cartela.mp4')]
+    if s['final'].get('cta') and (D / 'cta.mp4').exists():
+        segs.append(('cta', D / 'cta.mp4'))
+        durs.append(voz.dur(D / 'cta.mp4'))
     inicios, t = [], 0.0
     for d in durs:
         inicios.append(t)
@@ -168,6 +175,8 @@ def montar(s, D, saida):
               '[Events]', 'Format: Layer, Start, End, Style, Text']
     vozes = []
     for (k, _), ini, d in zip(segs, inicios, durs):
+        if k == 'cta':  # cartela limpa: sem voz e sem legenda
+            continue
         w = D / 'voz' / f'{k}.wav'
         a = ini + (ENTRA if k != 'chat' else 1.0)
         vozes.append((w, a))
