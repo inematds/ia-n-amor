@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do kit "IA não é amor". Versões: en/ e es/. Números: seção #prova (medidos em 04/12/2026).
+  [VIDEO] os cards de vídeo ganham link quando os 6 forem publicados.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA não é amor — 6 comerciais feitos com IA e o kit para fazer os seus</title>
+<meta name="description" content="Kit grátis do INEMA: 6 comerciais emocionais feitos com IA (Agnes + Kling), sobre o que a IA não sabe e o que ela te ajuda a fazer, com roteiros, prompts e programas.">
+<meta property="og:title" content="IA não é amor">
+<meta property="og:description" content="A IA sabe a receita. Não sabe o cheiro da vó. Kit grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/ia-n-amor/guia/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+  /* ia-n-amor: 6 vídeos 16:9 */
+  .videos6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+  .vid{margin:0}
+  .vid a,.vid .caixa{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .vid img{width:100%;height:100%;object-fit:cover;display:block}
+  .vid .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .vid .breve{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--txt);font:600 .78rem Sora,sans-serif;padding:.3em .6em;border-radius:6px}
+  .vid figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  .vid figcaption b{color:var(--amb-t);margin-right:.35em}
+  .marcao .vigia{color:var(--txt)}
+  .quem{grid-template-columns:118px minmax(0,1fr)}
+  @media (max-width:900px){.videos6{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.videos6{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#partes">4 partes</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">IA não é amor</span> <span class="esp">Comerciais que emocionam</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">A IA sabe a receita.</span> <span class="l">Não sabe o cheiro da vó.</span> <span class="l"><em>Este kit usa as duas.</em></span></span>
+    </h1>
+    <p class="lead">As marcas descobriram que pôr a IA como a vilã fria emociona. Aqui você assiste a 6 comerciais feitos com IA: 3 sobre o que ela nunca vai saber e 3 sobre o que ela ajudou alguém a ter coragem de fazer. E leva o kit para fazer os seus, colando um pedido na sua IA.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="IA não é amor: 6 comerciais feitos com IA sobre o que ela não sabe e o que ela te ajuda a fazer" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver os 6 comerciais</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto: os roteiros, os prompts e os programas que fizeram os vídeos.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Sem programar: a sua IA monta tudo e pede o seu sim antes de gastar.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: 760 créditos do Kling nos 6 comerciais; as imagens da Agnes saíram de graça.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Cena de comercial: família na cozinha, luz de manhã" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer fazer um vídeo que emociona, e usar a IA sem fingir que ela sente.</strong> Este kit gratuito nasceu de um comercial de chocolate que fecha com "o amor não é inteligente, nem artificial", e traz:</p>
+  <ul class="tres-j">
+    <li><b>6 comerciais</b> de 30 a 36 segundos, com os roteiros prontos para copiar;</li>
+    <li><b>os prompts</b>: roteiro, imagem, movimento, a IA vilã no seu projeto, e a IA para o que você não tinha coragem de fazer;</li>
+    <li><b>os programas</b> que geram as imagens, dão movimento às cenas, narram com a sua voz e montam o vídeo.</li>
+  </ul>
+  <p class="mut">Quem gera as imagens é a Agnes (grátis); quem dá movimento aos rostos é o Kling (por assinatura). Os personagens são inventados.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="assets/quem-criador.jpg" alt="Criadora de conteúdo gravando um vídeo curto no estúdio de casa" loading="lazy" width="760" height="506">
+      <h3>Você faz vídeo para a internet</h3>
+      <p>Quer sair do vídeo explicativo e contar uma história de 30 segundos que faz a pessoa parar, sem câmera, sem ator e sem estúdio.</p>
+      <p class="usa">Usa: <b>os roteiros e os programas</b></p></article>
+    <article class="pub"><img src="assets/quem-negocio.jpg" alt="Dono de padaria mostra no tablet o anúncio do seu negócio" loading="lazy" width="760" height="506">
+      <h3>Você tem um pequeno negócio</h3>
+      <p>Quer um anúncio que fale do que só você entrega: o cuidado, o cheiro, a história. E quer saber quando o contraste com a IA ajuda e quando vira mentira.</p>
+      <p class="usa">Usa: <b>a IA vilã no seu projeto</b></p></article>
+    <article class="pub"><img src="assets/quem-professor.jpg" alt="Professora mostra para a turma uma tela de chat ao lado de uma foto de família" loading="lazy" width="760" height="506">
+      <h3>Você ensina ou fala de IA</h3>
+      <p>Precisa falar de IA com gente que tem medo dela. Os comerciais mostram o limite da máquina e, ao mesmo tempo, o que ela destrava na vida de uma pessoa comum.</p>
+      <p class="usa">Usa: <b>as 4 partes</b> e os vídeos</p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="As partes do kit: o que a IA não sabe, a IA vilã na publicidade, como usar no seu projeto, coragem e capacidade, 6 comerciais, kit aberto" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Como um comercial sai do zero, em 5 passos</h2>
+  <p class="sub">Você decide a história e olha o resultado. O resto, a sua IA e os programas do kit fazem, e cada passo pode ser refeito sozinho.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Escolha a abordagem e escreva o roteiro</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Escolhe a história (a receita da vó, o pai na chuva) e a abordagem: "a IA não sabe" ou "a IA é a ponte".</p></div>
+      <div class="quem"><span class="tag ia">A IA</span><p>Escreve com você a pergunta digitada no chat, cinco cenas com uma fala curta cada e a frase final.</p></div>
+      <p class="porque"><span>Por quê</span>O que emociona é o contraste concreto: "sabe a medida da farinha" contra "não sabe o cheiro da cozinha".</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Gere o rosto de cada personagem, depois as cenas</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>A Agnes cria primeiro o rosto da avó, do pai, da mãe. Depois cada cena usa esse rosto como modelo.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Olha a folha com todas as imagens e manda refazer a que trocou de pessoa.</p></div>
+      <p class="porque"><span>Por quê</span>Sem o rosto-modelo, a mãe do aeroporto virou outra mulher na última cena. Refazer uma imagem custa um minuto.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Grave a narração com a sua voz</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Uma voz clonada no seu computador lê cada frase. Depois o programa ouve de volta e só aceita se bater com o texto.</p></div>
+      <p class="porque"><span>Por quê</span>A voz falava "A IA" emendado, e soava "aí". A conferência pegou, e o texto virou "a inteligência artificial" no começo da frase.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Dê movimento às cenas</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Cena com rosto e gesto (abraço, choro, grito) vai para o Kling. Cena de objeto (mão, sapato, caderno) vai para a Agnes.</p></div>
+      <p class="porque"><span>Por quê</span>O Kling segura o rosto, mas custa cerca de 8 créditos por segundo. A Agnes é grátis e basta onde não há rosto.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">5</span><h3>Monte e confira antes de publicar</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Junta a tela fria do chat, as cenas, a legenda, uma trilha baixa e a frase final, no volume certo para a internet.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Assiste e olha a folha de quadros. Se uma cena saiu torta, refaz só ela.</p></div>
+      <p class="porque"><span>Por quê</span>Num dos seis, a tela do chat cortava a pergunta no meio. Só quem olha vê.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== AS 4 PARTES ========== -->
+<section id="partes"><div class="wrap">
+  <p class="kicker">As 4 partes</p>
+  <h2>O limite da IA, o que a publicidade faz com ele, e o que você pode fazer</h2>
+  <p class="sub">As duas primeiras partes explicam o fenômeno. As duas últimas mostram como usar no seu trabalho e na sua vida.</p>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag"><figure class="largo" style="margin:0"><img src="assets/parte-nao-sabe.jpg" alt="Avó e neta rindo na cozinha com massa de bolo" loading="lazy" width="900" height="505"></figure></div>
+      <div class="jl-txt">
+        <span class="num">Parte 1</span>
+        <h3>O que a IA não pode fazer</h3>
+        <p class="bom">Ela sabe o dado. Não sabe o que você sente.</p>
+        <p>A IA sabe a receita do bolo, o placar da temporada, a hora exata em que o avião pousa. Não sabe o cheiro da cozinha num domingo, o grito do pai na arquibancada vazia, seis anos de espera por um abraço. Isso não é defeito de uma versão: ela não viveu nada disso, então não tem como saber.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o GPS sabe o caminho da casa da sua mãe. Não sabe por que você está indo.</p>
+        <p class="origem">Nos comerciais: A1 (a receita da vó), A2 (a arquibancada), A3 (o desembarque).</p>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><figure class="largo" style="margin:0"><img src="assets/parte-vila.jpg" alt="Tela escura de chat com a pergunta: quantos gols meu filho fez nesta temporada?" loading="lazy" width="900" height="346"></figure></div>
+      <div class="jl-txt">
+        <span class="num">Parte 2</span>
+        <h3>A IA vilã virou publicidade fácil</h3>
+        <p class="bom">O medo e o cansaço da IA viraram emoção pronta.</p>
+        <p>Polaroid, Heineken, Aerie e Cadbury passaram a se vender como "feito por humanos", segundo a <a href="https://www.aol.com/news/hot-trend-marketing-hating-ai-092601757.html" target="_blank" rel="noopener">Business Insider</a> e o <a href="https://theconversation.com/a-backlash-against-ai-imagery-in-ads-may-have-begun-as-brands-promote-human-made-269276" target="_blank" rel="noopener">The Conversation</a>. No Brasil, um comercial de chocolate abriu com "Será que ele gosta de mim?" digitado num chat e fechou com "o amor não é inteligente, nem artificial". Funciona porque a pessoa já sente o que o anúncio diz.</p>
+        <p>O ponto cego, registrado nas próprias matérias: as mesmas empresas usam IA em logística e dados. E não sabemos se o comercial de chocolate usou IA para ser feito. Isso fica como pergunta, não como acusação.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> o restaurante que anuncia "comida da vó" também usa freezer. O anúncio vende o sentimento, não a cozinha.</p>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><figure class="largo" style="margin:0"><img src="assets/parte-seu-projeto.jpg" alt="Confeiteira entrega a caixa de bolo para uma cliente na porta de casa" loading="lazy" width="900" height="505"></figure></div>
+      <div class="jl-txt">
+        <span class="num">Parte 3</span>
+        <h3>Como usar a IA vilã no seu projeto</h3>
+        <p class="bom">Use o contraste, desde que seja verdade.</p>
+        <p>Três passos, com os prompts no kit. Liste o que a IA sabe do seu ramo (preço, receita, horário) e, ao lado, o que só você entrega (o cuidado, a presença, a história). Passe cada frase no teste da honestidade: é verdade hoje? Um cliente conseguiria provar o contrário? Você usa IA nisso? Só o que passar vira roteiro.</p>
+        <p>Onde ela não cabe: se o seu produto é feito com IA, a abordagem certa é a da ponte (parte 4). E nada de afirmar que a concorrência "usa robô" sem prova.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> "pão feito de madrugada" só vende se o padeiro acorda mesmo de madrugada.</p>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag"><figure class="largo" style="margin:0"><img src="assets/parte-coragem.jpg" alt="Filho lê uma carta em voz alta para o pai idoso na varanda" loading="lazy" width="900" height="505"></figure></div>
+      <div class="jl-txt">
+        <span class="num">Parte 4</span>
+        <h3>A IA faz o que você não tinha coragem ou capacidade de fazer</h3>
+        <p class="bom">Ela não sente por você. Mas tem paciência sem fim e não julga.</p>
+        <p>Nos comerciais B: a carta que ficou vinte anos sem ser escrita, a confeitaria que nunca saiu do papel, o senhor que aprendeu a escrever aos setenta e oito anos. Em nenhum deles a IA ama ninguém. Ela ajuda a achar a palavra, faz a conta do preço, ensina a letra. A coragem de bater na porta continua sendo da pessoa.</p>
+        <p>O kit traz os prompts escritos para você continuar sendo o autor: a carta sem a IA escrever por você, o ensaio da conversa difícil, o primeiro passo do negócio, o professor paciente.</p>
+        <p class="analogia"><b>Como no dia a dia:</b> a rodinha da bicicleta não pedala por você. Ela só impede o tombo até você se equilibrar.</p>
+        <p class="origem">Nos comerciais: B1 (a carta para o pai), B2 (a confeitaria da Dona Cida), B3 (o primeiro bilhete do Seu Antônio).</p>
+      </div>
+    </article>
+  </div>
+  <p class="kicker-s" style="margin-top:56px">As duas abordagens, lado a lado</p>
+  <div class="tabela-wrap"><table class="tabela">
+    <thead><tr><th></th><th>A — "A IA não sabe"</th><th>B — "A IA não é amor, mas pode ser a ponte"</th></tr></thead>
+    <tbody>
+      <tr><th>A IA aparece como</th><td>A máquina fria que sabe o dado</td><td>A ferramenta paciente que destrava alguém</td></tr>
+      <tr><th>A emoção</th><td>Saudade, presença, o que não se mede</td><td>Coragem, orgulho, recomeço</td></tr>
+      <tr><th>A frase final</th><td>"A IA não é amor. Quem ama é você."</td><td>"A IA não é amor. Mas pode ser a ponte."</td></tr>
+      <tr><th>Quando usar</th><td>O seu valor é humano e presencial</td><td>O seu produto ou curso usa IA</td></tr>
+      <tr><th>O risco</th><td>Virar hipocrisia se você usa IA e esconde</td><td>Prometer o que a IA não faz</td></tr>
+    </tbody>
+  </table></div>
+  <p class="kicker-s" style="margin-top:56px">O que tiramos do comercial que deu origem a tudo</p>
+  <div class="numeros">
+    <div class="numero"><b>1</b><span>A IA virou a vilã fácil da publicidade emocional. Para quem ensina IA, isso é tendência e munição.</span></div>
+    <div class="numero"><b>2</b><span>A estrutura se reaproveita: pergunta no chat, "ela não sabe", três ou quatro imagens concretas, frase final com jogo de palavras.</span></div>
+    <div class="numero"><b>3</b><span>Em vez de discordar, responder: a IA não sabe o que é saudade, mas te ajuda a escrever a carta.</span></div>
+    <div class="numero"><b>4</b><span>Na tela, a IA é fria e escura e as pessoas estão em luz quente. Só a cor já mostra quem é máquina e quem é gente.</span></div>
+  </div>
+  <p class="sub">O quinto ponto é uma pergunta, não uma afirmação: será que um comercial desse tamanho foi feito sem nenhuma IA? Os nossos seis foram feitos com IA, e a gente diz isso na cara (veja as questões abaixo).</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Duas perguntas antes de fazer o seu</h2>
+  <div class="questao">
+    <h3 class="q-tit"><span>1</span>Não é contraditório usar IA para dizer que a IA não ama?</h3>
+    <p class="sub">É, e por isso a gente diz isso em voz alta. Os seis comerciais foram feitos com IA: as imagens, o movimento, até a voz, clonada da voz de quem narra. O que não veio da IA é o que faz chorar.</p>
+    <div class="duas">
+      <div class="bloco">
+        <h3>O que a IA fez</h3>
+        <ul class="lista sim">
+          <li><div><strong>Os rostos e as cenas</strong><span>Agnes, a partir de um texto em inglês.</span></div></li>
+          <li><div><strong>O movimento</strong><span>Kling nos rostos, Agnes nos objetos.</span></div></li>
+          <li><div><strong>A leitura do texto</strong><span>uma voz clonada no próprio computador.</span></div></li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h3>O que não veio dela</h3>
+        <ul class="lista sim">
+          <li><div><strong>A escolha da história</strong><span>a receita, a chuva, a carta.</span></div></li>
+          <li><div><strong>O que dói e o que fica de fora</strong><span>a frase que corta, a cena que sobra.</span></div></li>
+          <li><div><strong>O olhar no final</strong><span>refazer a mãe que virou outra mulher, a pergunta cortada no chat.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="analogia"><b>Como no dia a dia:</b> a caneta não escreve a carta. Mas sem caneta a carta também não sai.</p>
+  </div>
+  <div class="questao">
+    <h3 class="q-tit"><span>2</span>E a voz, o rosto e a marca dos outros?</h3>
+    <p class="sub">Aqui não tem atalho. Os personagens são inventados. Nenhuma marca, personagem ou trecho de comercial de terceiros entra nos vídeos. A voz clonada é só a de quem narra, com a autorização dessa pessoa. A trilha foi gerada em código, porque não conseguimos conferir a licença das músicas disponíveis. No seu anúncio, avise que é feito com IA se a plataforma pedir.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE COMEÇAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de começar</p>
+  <h2>O que você precisa ter, e o que o kit não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>Um computador e o Claude Code ou o Codex.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. Usam a sua assinatura.</span></div></li>
+        <li><div><strong>Uma conta na Agnes.</strong><span>Gera as imagens e os clipes de objeto sem cobrar. A chave fica num arquivo seu, que não vai para a internet.</span></div></li>
+        <li><div><strong>O Kling, se quiser rostos em movimento.</strong><span>Por assinatura: cerca de 8 créditos por segundo de vídeo (um clipe de 5 segundos = 40), medido em dezembro de 2026.</span></div></li>
+        <li><div><strong>Uma voz para narrar.</strong><span>A sua voz clonada no computador, ou uma narração que você grava no celular.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O kit não promete</h3>
+      <ul class="lista">
+        <li><div><strong>Personagem falando português com a boca.</strong><span>A fala gerada em português sai com sotaque. Por isso os comerciais usam narração por cima, como os da TV.</span></div></li>
+        <li><div><strong>O mesmo rosto em 100% das cenas.</strong><span>O rosto-modelo ajuda muito; ainda assim, confira e refaça a cena que trocar.</span></div></li>
+        <li><div><strong>Uma trilha de cinema.</strong><span>A trilha gerada em código é simples. Se você tem uma música com licença, ela entra no lugar.</span></div></li>
+        <li><div><strong>Publicar sozinho.</strong><span>O vídeo sai pronto na sua pasta. Publicar é decisão sua.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar, cole este pedido na sua IA</h2>
+  <ol class="tres">
+    <li><p>Abra o <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> numa pasta vazia.</p></li>
+    <li><p>Cole o pedido. A IA lê o kit, pergunta que história você quer contar e escreve o roteiro com você, antes de gastar qualquer coisa.</p></li>
+    <li><p>Aprove o roteiro, depois as imagens, e só então deixe a IA dar movimento e montar. Em cada etapa ela pergunta antes.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/ia-n-amor (o README, a pasta kit/prompts e os roteiros em kit/comerciais). Depois me pergunte que história eu quero contar (um produto, um negócio, uma lembrança de família) e me ajude a escolher a abordagem: "a IA não sabe" ou "a IA não é amor, mas pode ser a ponte". Escreva comigo o roteiro no mesmo formato de kit/comerciais/a1-receita.json e me mostre antes de gerar qualquer coisa. Não instale nada nem gaste crédito antes do meu sim. Com o meu sim: confira o que falta (Python, ffmpeg, a chave da Agnes num arquivo .env, o login do Kling, uma voz para a narração), gere só as imagens e me mostre a folha. Antes de chamar o Kling, me diga quantos créditos vai gastar. Depois dê movimento, narre, monte e me mostre o vídeo.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só usar os prompts, sem instalar nada?</h3><p class="mut">Os prompts de roteiro, da IA vilã no seu projeto e da coragem funcionam colados no ChatGPT, no Claude ou no Gemini. Estão na pasta <a href="https://github.com/inematds/ia-n-amor/tree/main/kit/prompts" target="_blank" rel="noopener">kit/prompts</a>.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é um repositório com os programas e os roteiros. Está em <a href="https://github.com/inematds/ia-n-amor" target="_blank" rel="noopener">github.com/inematds/ia-n-amor</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos, os pré-requisitos e o passo a passo de cada programa estão no <a href="https://github.com/inematds/ia-n-amor#readme" target="_blank" rel="noopener">README</a>. Para construir do zero, o <a href="https://github.com/inematds/ia-n-amor/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeos</p>
+  <h2>Os 6 comerciais</h2>
+  <p class="sub">Três sobre o que a IA não sabe. Três sobre o que ela ajudou alguém a fazer.</p>
+  <div class="videos6">
+    <figure class="vid"><span class="caixa"><img src="assets/thumb-a1-receita.jpg" alt="" loading="lazy"><span class="breve">Em breve no YouTube</span></span><figcaption><b>A1</b> A receita da vó</figcaption></figure>
+    <figure class="vid"><span class="caixa"><img src="assets/thumb-a2-arquibancada.jpg" alt="" loading="lazy"><span class="breve">Em breve no YouTube</span></span><figcaption><b>A2</b> A arquibancada</figcaption></figure>
+    <figure class="vid"><span class="caixa"><img src="assets/thumb-a3-desembarque.jpg" alt="" loading="lazy"><span class="breve">Em breve no YouTube</span></span><figcaption><b>A3</b> O desembarque</figcaption></figure>
+    <figure class="vid"><span class="caixa"><img src="assets/thumb-b1-carta.jpg" alt="" loading="lazy"><span class="breve">Em breve no YouTube</span></span><figcaption><b>B1</b> A carta para o pai</figcaption></figure>
+    <figure class="vid"><span class="caixa"><img src="assets/thumb-b2-confeitaria.jpg" alt="" loading="lazy"><span class="breve">Em breve no YouTube</span></span><figcaption><b>B2</b> A confeitaria da Dona Cida</figcaption></figure>
+    <figure class="vid"><span class="caixa"><img src="assets/thumb-b3-bilhete.jpg" alt="" loading="lazy"><span class="breve">Em breve no YouTube</span></span><figcaption><b>B3</b> O primeiro bilhete do Seu Antônio</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>O que custou fazer os 6</h2>
+  <div class="numeros">
+    <div class="numero"><b>6</b><span>comerciais de 30 a 36 segundos, em 1920×1080, no volume padrão da internet (−14 LUFS).</span></div>
+    <div class="numero"><b>760</b><span>créditos do Kling em 17 clipes com rosto: 8 créditos por segundo de vídeo, em 720p.</span></div>
+    <div class="numero"><b>0</b><span>de custo na Agnes: 11 rostos-modelo, 30 cenas e 11 clipes de objeto.</span></div>
+    <div class="numero"><b>42</b><span>falas narradas, cada uma ouvida de volta e conferida com o texto antes de entrar.</span></div>
+  </div>
+  <p class="sub">Medido em 04/12/2026. Três cenas foram refeitas porque o personagem trocou de rosto ou de roupa. Uma montagem foi refeita porque a tela do chat cortava a pergunta. A API da Agnes mudou no mesmo dia e passou a recusar um parâmetro; o kit já está corrigido.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido e a sua IA monta tudo. Você escolhe a história, aprova cada etapa e assiste.</p></details>
+    <details><summary>Quanto custa?</summary><p>O kit é grátis. A Agnes não cobra. O Kling custa cerca de 8 créditos por segundo de vídeo; nos 6 comerciais foram 760 créditos. Sem o Kling, dá para fazer tudo na Agnes, com o rosto menos estável.</p></details>
+    <details><summary>Posso usar a minha voz?</summary><p>Pode, e é o melhor. Uma gravação limpa de 10 a 20 segundos serve de modelo para a voz clonada no seu computador. Também dá para gravar a narração no celular e pôr no lugar.</p></details>
+    <details><summary>Posso usar num anúncio pago?</summary><p>Os personagens são inventados e não há marca de ninguém. Confira a regra da plataforma sobre conteúdo feito com IA e avise quando ela pedir.</p></details>
+    <details><summary>Por que a pessoa não fala na cena?</summary><p>Porque a fala gerada em português sai com sotaque e palavra trocada. A narração por cima, como nos comerciais de TV, é mais bonita e não erra.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>E você: o que a IA nunca vai saber sobre você?</h2>
+  <p>Faça o seu comercial e veja outros kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>IA não é amor · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/ia-n-amor" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='ia-n-amor-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+
+</body>
+</html>

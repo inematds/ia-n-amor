@@ -1,15 +1,17 @@
-# Estado — atualizado AAAA-MM-DD HH:MM
+# Estado — atualizado 2026-12-04 01:20
 
 ## Funciona
--
+- 6 comerciais em saida/*.mp4 (30–36 s, 1920x1080, −14.6 a −14.9 LUFS), folhas em obra/<id>/folha.jpg conferidas.
+- Kit: kit/motor/{agnes,kling,voz,graficos,trilha,comercial}.py, kit/comerciais/*.json (6), kit/prompts/01–04, README PT, FONTES.md, FALHAS.md.
+- Guia: assets prontos em guia/assets (banners PT/EN/ES, grade, quem-*, partes, thumbs, hero = cena do aeroporto). Capa em capa/capa.png (arte genérica de robô; trocar se o Nei reprovar).
+- Corpo do guia PT em obra/guia-corpo.html; CSS/JS da referência em obra/guia-css.txt / guia-js.txt.
 
 ## Falta
--
+- Montar guia/index.html (head + css + corpo + js), EN/ES, README EN/ES, PLAYBOOK, revisor, workflow Pages, repo público, 200 nas 3 URLs.
+- Publicar (YouTube lives1,3,4,7,11,12 + Telegram INEMA.TDS/INEMA.NCIA) SÓ depois do OK do Nei ao piloto (pergunta pendente).
 
 ## Como retomar (comandos exatos)
 ```
-cd <projeto>
-<comando de teste>
+cd ~/projetos/ia-n-amor
+python3 kit/motor/comercial.py kit/comerciais/a1-receita.json --ate montar
 ```
-
-Ao retomar/após compactação: ler goal.md → state.md → plan.md → fim de progress.md e failures.md.
