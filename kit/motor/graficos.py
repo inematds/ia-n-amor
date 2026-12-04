@@ -46,7 +46,16 @@ def chat(dest, roteiro, cauda=0.8, manchete=None):
     """manchete: chamada em faixa amarela no topo (entra com um 'tranco' nos primeiros quadros).
     roteiro: [["digita", texto], ["pausa", s], ["apaga", n_chars]] — cursor piscando."""
     fundo = _fundo_frio()
-    f = fonte(F_TXT, 38)
+    vertical = H > W
+    bx0 = 60 if vertical else 360
+    bx1 = W - bx0
+    by0 = int(H * (0.46 if vertical else 0.435))
+    by1 = by0 + 90
+    maior = max((v for a, v in roteiro if a == 'digita'), key=len, default='')
+    tam = 38
+    while tam > 22 and ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(maior, font=fonte(F_TXT, tam)) > (bx1 - bx0 - 190):
+        tam -= 1
+    f = fonte(F_TXT, tam)
     estados = []  # (texto, n_frames)
     txt = ''
     for acao, val in roteiro:
@@ -62,9 +71,13 @@ def chat(dest, roteiro, cauda=0.8, manchete=None):
             estados.append((txt, int(float(val) * FPS)))
     estados.append((txt, int(cauda * FPS)))
 
-    bx0, by0, bx1, by1 = 360, 470, 1560, 560
 
-    fm = fonte(str(Path.home() / '.local/share/fonts/Montserrat-Black.ttf'), 104)
+    F_BLACK = str(Path.home() / '.local/share/fonts/Montserrat-Black.ttf')
+    tm = 104
+    if manchete:
+        while tm > 40 and ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(manchete, font=fonte(F_BLACK, tm)) > W - 160:
+            tm -= 2
+    fm = fonte(F_BLACK, tm)
 
     def quadro(t, i):
         im = fundo.copy()
@@ -72,18 +85,18 @@ def chat(dest, roteiro, cauda=0.8, manchete=None):
         if manchete:
             esc = 1.0 if i >= 6 else 1.18 - 0.03 * i  # entra grande e assenta em 0,2 s
             tw = d.textlength(manchete, font=fm) * esc
-            fx = fonte(str(Path.home() / '.local/share/fonts/Montserrat-Black.ttf'), int(104 * esc))
-            cy = 300
-            d.rectangle((W / 2 - tw / 2 - 50, cy - 78 * esc, W / 2 + tw / 2 + 50, cy + 78 * esc), fill=(250, 204, 21))
+            fx = fonte(F_BLACK, int(tm * esc))
+            cy = int(H * (0.36 if vertical else 0.28))
+            d.rectangle((W / 2 - tw / 2 - 40, cy - tm * 0.75 * esc, W / 2 + tw / 2 + 40, cy + tm * 0.75 * esc), fill=(250, 204, 21))
             d.text((W // 2, cy), manchete, font=fx, fill=(12, 12, 16), anchor='mm')
         d.rounded_rectangle((bx0, by0, bx1, by1), radius=45, fill=(20, 22, 29), outline=(150, 154, 166), width=2)
         d.text((bx0 + 34, by0 + 18), '+', font=fonte(F_TXT, 44), fill=(170, 172, 182))
         vazio = not t
-        d.text((bx0 + 95, by0 + 24), t or 'Pergunte alguma coisa', font=f,
-               fill=(110, 112, 122) if vazio else (232, 233, 238))
+        d.text((bx0 + 95, (by0 + by1) // 2), t or 'Pergunte alguma coisa', font=f,
+               fill=(110, 112, 122) if vazio else (232, 233, 238), anchor='lm')
         if (i // 15) % 2 == 0:  # cursor
             x = bx0 + 95 + (d.textlength(t, font=f) if t else 0) + 4
-            d.rectangle((x, by0 + 24, x + 3, by0 + 66), fill=(232, 233, 238))
+            d.rectangle((x, by0 + 24, x + 3, by1 - 24), fill=(232, 233, 238))
         cx, cy = bx1 - 50, (by0 + by1) // 2  # botão de voz (ondas)
         d.ellipse((cx - 26, cy - 26, cx + 26, cy + 26), fill=(60, 63, 72))
         for k, hgt in enumerate((10, 22, 30, 22, 10)):
@@ -105,14 +118,22 @@ def cartela(dest, linha1, linha2='', logo=None, seg=4.5):
     f1, f2 = fonte(F_TIT, 74), fonte(F_TIT, 74)
     base = Image.new('RGB', (W, H), (1, 0, 8))  # mesmo preto do fundo do logo INEMA.CLUB
     d = ImageDraw.Draw(base)
-    y = 380 if linha2 else 450
-    d.text((W // 2, y), linha1, font=f1, fill=(236, 236, 240), anchor='mm')
-    if linha2:
-        d.text((W // 2, y + 110), linha2, font=f2, fill=(250, 204, 21), anchor='mm')
+
+    def quebra(txt, f):
+        if d.textlength(txt, font=f) <= W - 140:
+            return [txt]
+        ps = txt.split()
+        melhor = min(range(1, len(ps)), key=lambda i: abs(d.textlength(' '.join(ps[:i]), font=f) - d.textlength(txt, font=f) / 2))
+        return [' '.join(ps[:melhor]), ' '.join(ps[melhor:])]
+    blocos = [(l, (236, 236, 240)) for l in quebra(linha1, f1)] + [(l, (250, 204, 21)) for l in (quebra(linha2, f2) if linha2 else [])]
+    y = int(H * 0.42) - (len(blocos) - 1) * 55
+    for l, cor in blocos:
+        d.text((W // 2, y), l, font=f1, fill=cor, anchor='mm')
+        y += 110
     if logo and Path(logo).exists():
         lg = Image.open(logo).convert('RGBA')
         lg.thumbnail((520, 200))
-        base.paste(lg, ((W - lg.width) // 2, 760), lg)
+        base.paste(lg, ((W - lg.width) // 2, int(H * 0.70)), lg)
     n = int(seg * FPS)
     preto = Image.new('RGB', (W, H), (0, 0, 0))
 

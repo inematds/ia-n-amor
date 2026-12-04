@@ -76,8 +76,9 @@
  "final": {
   "linha1": "O talento é seu.",
   "linha2": "A IA só abre a porta.",
-  "fala": "Aprenda a usar a inteligência artificial no seu negócio. De graça, no inema ponto club.",
-  "cta": "2027: aprenda IA sem perder o amor."
+  "fala": "",
+  "cta": "2027: aprenda IA sem perder o amor.",
+  "cta_fala": "Em dois mil e vinte e sete, aprenda inteligência artificial sem perder o amor. Inema ponto club."
  },
  "trilha": {
   "clima": "esperanca",

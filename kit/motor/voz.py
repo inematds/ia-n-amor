@@ -35,7 +35,7 @@ def dur(p):
 def norm(s):
     s = unicodedata.normalize('NFD', s.lower()).encode('ascii', 'ignore').decode()
     s = re.sub(r'\d+', lambda m: extenso(int(m.group())), s)  # o Whisper escreve "20"; o texto diz "vinte"
-    return [EQUIV.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', s).split()]
+    return [EQUIV.get(w, w) for w in re.sub(r'[^a-z0-9 ]', ' ', s).split() if w != 'ponto']  # 'ponto club' sai '.club'
 
 
 _UN = ('zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis '
@@ -48,6 +48,15 @@ def extenso(n):
         return _UN[n]
     if n < 100:
         return _DZ[n // 10] + ('' if n % 10 == 0 else ' e ' + _UN[n % 10])
+    if n < 1000:
+        c, r = divmod(n, 100)
+        cent = 'cem' if n == 100 else ('cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos '
+                                        'oitocentos novecentos').split()[c - 1]
+        return cent + ('' if r == 0 else ' e ' + extenso(r))
+    if n < 1000000:
+        m, r = divmod(n, 1000)
+        mil = 'mil' if m == 1 else extenso(m) + ' mil'
+        return mil + ('' if r == 0 else (' e ' if r < 100 or r % 100 == 0 else ' ') + extenso(r))
     return str(n)
 
 
