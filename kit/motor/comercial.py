@@ -167,7 +167,7 @@ def montar(s, D, saida):
         if k != 'final':  # a cartela já mostra a frase
             linhas.append(f'Dialogue: 0,{_ass_tempo(a)},{_ass_tempo(a + voz.dur(w) + 0.2)},L,{txt}')
     ass.write_text('\n'.join(linhas) + '\n')
-    filtros.append(f"[{cur}]ass='{ass}'[vout]")
+    filtros.append(f"[{cur}]ass='{ass}',format=yuv420p[vout]")  # sem isto sai yuv444p e celular não toca
 
     # áudio: vozes nos tempos + trilha baixa com fade, tudo a −14 LUFS
     n = len(segs)
@@ -187,8 +187,8 @@ def montar(s, D, saida):
               f'atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]')
     saida.parent.mkdir(parents=True, exist_ok=True)
     sh('ffmpeg', '-y', '-loglevel', 'error', *entradas, '-filter_complex', ';'.join(filtros + am),
-       '-map', '[vout]', '-map', '[aout]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-       '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.3f}', saida)
+       '-map', '[vout]', '-map', '[aout]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',
+       '-profile:v', 'high', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.3f}', saida)
     ajustar_volume(saida)
     print(f'✔ {saida} ({total:.1f}s)', flush=True)
 

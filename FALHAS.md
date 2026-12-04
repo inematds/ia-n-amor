@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 04/12/2026 | Os 6 MP4 saíram yuv444p (High 4:4:4): "vídeo não compatível" no celular/Telegram; e foram como documento | `format=yuv420p` depois do `ass` + `-pix_fmt yuv420p`; reenviar com sendVideo | infra |
 | 04/12/2026 | Agnes vídeo (keyframe) recusou 16 pedidos: HTTP 400 "keyframe mode cannot set aspect_ratio" | tirar `aspect_ratio` do corpo (a proporção segue a imagem) | infra (API mudou) |
 | 04/12/2026 | Voz: "A IA" no começo/meio da frase saiu "Aía"/"aí" ("Mas aí não sabe") | começo de frase → "A inteligência artificial"; meio → "ela" | prompt |
 | 04/12/2026 | Conferência da voz reprovava fala certa ("vó"→"avó", "vinte"→"20") | normalizar: tabela de equivalências + número para extenso | prompt |

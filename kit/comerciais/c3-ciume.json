@@ -1,0 +1,105 @@
+{
+ "id": "c3-ciume",
+ "serie": "C — Amor jovem (abordagem a IA é a ponte)",
+ "titulo": "Ciúme",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Ele visualizou e não respondeu. É traição?"
+   ],
+   [
+    "pausa",
+    0.9
+   ],
+   [
+    "apaga",
+    42
+   ],
+   [
+    "pausa",
+    0.6
+   ],
+   [
+    "digita",
+    "Me ajuda a dizer pra ele que tô com ciúme, sem brigar?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "Ciúme vira briga quando ninguém fala."
+ },
+ "personagens": {
+  "ela": "A Brazilian young woman around twenty, short wavy black bob haircut, light olive skin, wearing an oversized lilac sweatshirt, expressive eyes.",
+  "ele": "A Brazilian young man around twenty-one of East Asian descent, short straight black hair, wearing a dark blue flannel shirt, calm kind face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "kling",
+   "refs": [
+    "ela"
+   ],
+   "img": "The young woman lying in bed at two in the morning in a dark bedroom, her face lit by the cold glow of her smartphone, worried expression, three-quarter view, the phone screen is not visible.",
+   "mov": "She stares at the phone, locks it and turns over, then sighs and grabs it again, slow camera push in.",
+   "fala": "Duas da manhã, e a cabeça inventando mil histórias."
+  },
+  {
+   "id": "c2",
+   "motor": "kling",
+   "refs": [
+    "ela",
+    "ele"
+   ],
+   "img": "Morning on a wooden park bench under a big tree in a Brazilian city square, the young woman nervously shows her phone to the young man sitting beside her, he reads attentively, side view of both, medium shot, the phone screen is not visible.",
+   "mov": "He reads the phone, his face softens, he looks up at her with a gentle smile, slow camera push in.",
+   "fala": "A inteligência artificial não sente por você. Mas te ajudou a dizer sem acusar."
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "ele"
+   ],
+   "img": "Outdoors in a sunny city park, the young man sitting on a wooden park bench under a big tree, explaining something with open gentle hands, slightly embarrassed smile, green trees and dappled morning sunlight behind him, three-quarter view, medium close-up.",
+   "mov": "He laughs softly with relief, then explains with his hands and nods, slow camera push in.",
+   "fala": "Ele estava no hospital, com a avó."
+  },
+  {
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "ela",
+    "ele"
+   ],
+   "img": "The young couple hugging on the park bench, she rests her head on his shoulder with eyes closed, morning sunlight through the leaves, side view, medium shot.",
+   "mov": "She laughs with relief, wipes her eye and hugs him tightly, he holds her and rests his cheek on her hair, gentle slow camera orbit.",
+   "fala": "Uma conversa no lugar de uma briga."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Close-up of two paper cups of coffee and two smartphones lying face down side by side on a wooden park bench in the morning, leaf shadows moving on the wood, shallow depth of field.",
+   "mov": "Leaf shadows move gently over the bench, steam rises from the coffee, very slow camera push in.",
+   "fala": "A inteligência artificial não é amor. Mas pode ser a ponte."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não é amor.",
+  "linha2": "Mas pode ser a ponte.",
+  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+ },
+ "trilha": {
+  "clima": "esperanca",
+  "tom": 2,
+  "bpm": 70,
+  "semente": 3
+ }
+}

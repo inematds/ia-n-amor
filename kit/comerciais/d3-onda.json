@@ -1,0 +1,86 @@
+{
+ "id": "d3-onda",
+ "serie": "D — Adrenalina (abordagem a IA é a ponte) · só Agnes",
+ "titulo": "A onda",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Monta um treino pra eu aprender a surfar com 60 anos?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "Sessenta anos olhando o mar da areia."
+ },
+ "personagens": {
+  "surfista": "A Brazilian woman around sixty, short silver hair, tanned skin with smile lines, wearing a black long-sleeve wetsuit, warm determined face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [
+    "surfista"
+   ],
+   "img": "The woman doing a balance exercise standing on a wooden balance board in her living room in the early morning, a smartphone leaning on a shelf beside her, morning light from the window, three-quarter view, medium wide shot, the phone screen is not visible.",
+   "mov": "She balances on the board, wobbles, laughs and recovers her balance, slow camera push in.",
+   "fala": "A inteligência artificial montou o treino, passo a passo."
+  },
+  {
+   "id": "c2",
+   "motor": "agnes",
+   "refs": [
+    "surfista"
+   ],
+   "img": "The woman carrying a long white surfboard under her arm walking into the sea at sunrise on a Brazilian beach, seen from behind, wide shot, gentle waves, golden light on the water.",
+   "mov": "She walks into the gentle waves with the board, water splashing around her legs, camera follows behind her.",
+   "fala": "Mas entrar no mar com medo foi ela."
+  },
+  {
+   "id": "c3",
+   "motor": "agnes",
+   "refs": [
+    "surfista"
+   ],
+   "img": "Wide shot of a small gentle wave breaking on a Brazilian beach at sunrise, the silver-haired woman in a black long-sleeve wetsuit falling off a long white surfboard into the white water, spray glowing in golden light, seen from a distance.",
+   "mov": "The surfer falls into the wave with a big splash and the board pops up out of the water, slow camera pan.",
+   "fala": "Cair dez vezes, e levantar onze."
+  },
+  {
+   "id": "c4",
+   "motor": "agnes",
+   "refs": [
+    "surfista"
+   ],
+   "img": "The woman standing up on a longboard riding a small wave at sunrise, arms open for balance, smiling, wide side shot from the water, golden reflections on the wave.",
+   "mov": "She rises to her feet on the board and rides the wave smiling, camera pans alongside her.",
+   "fala": "E ficar de pé, pela primeira vez."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [],
+   "img": "A wet white surfboard with a single fin standing upright stuck in the sand at sunrise, no wheels, a line of footprints leading from it to the sea, golden light, shallow depth of field, no people.",
+   "mov": "Small waves wash over the footprints, very slow camera push in.",
+   "fala": "A inteligência artificial não sente. Mas pode te dar o empurrão."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não sente.",
+  "linha2": "Mas pode te dar o empurrão.",
+  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+ },
+ "trilha": {
+  "clima": "aventura",
+  "tom": -2,
+  "bpm": 86,
+  "semente": 3
+ }
+}

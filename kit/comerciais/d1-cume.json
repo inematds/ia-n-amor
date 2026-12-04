@@ -1,0 +1,84 @@
+{
+ "id": "d1-cume",
+ "serie": "D — Adrenalina (abordagem IA vilã) · só Agnes",
+ "titulo": "O cume",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Quanto tempo leva pra subir o Pico da Bandeira?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "A inteligência artificial sabe quanto tempo leva até o topo."
+ },
+ "personagens": {
+  "trilheira": "A Brazilian woman around thirty-five, brown hair in a single braid under a red knit beanie, light brown skin, wearing an orange down jacket and a small backpack, determined face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Low close-up of hiking boots stepping on a rocky mountain trail at night, lit only by the white beam of a headlamp, frost on the rocks, breath vapor in the cold air, Brazilian highlands.",
+   "mov": "The boots step forward on the frosty rocks, the headlamp beam shakes, camera follows low behind the boots.",
+   "fala": "Mas não sabe o frio das quatro da manhã."
+  },
+  {
+   "id": "c2",
+   "motor": "agnes",
+   "refs": [
+    "trilheira"
+   ],
+   "img": "The woman climbing a steep rocky trail in the dark before dawn with her headlamp on, seen from behind and slightly to the side, wide shot, stars and the first blue light of dawn above the mountains.",
+   "mov": "She climbs slowly, stops to catch her breath with her hands on her knees, then keeps going, handheld camera behind her.",
+   "fala": "Nem as pernas tremendo no último trecho."
+  },
+  {
+   "id": "c3",
+   "motor": "agnes",
+   "refs": [
+    "trilheira"
+   ],
+   "img": "The woman standing on the rocky summit at sunrise seen from behind, a sea of clouds below glowing orange and pink, the sun rising on the horizon, wide shot.",
+   "mov": "She slowly opens her arms wide as the sun rises over the sea of clouds, slow camera crane up.",
+   "fala": "Nem o mar de nuvens quando o sol nasce."
+  },
+  {
+   "id": "c4",
+   "motor": "agnes",
+   "refs": [
+    "trilheira"
+   ],
+   "img": "The woman sitting on a summit rock wrapped in her orange jacket, laughing and crying at the same time, warm sunrise light on her face, three-quarter view, medium shot, clouds behind her.",
+   "mov": "She wipes a tear with her glove and laughs, breathing deeply, slow camera push in.",
+   "fala": "Nem o choro que vem sem pedir licença."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Still life with no people: a red knit beanie and a steaming metal thermos cup resting on a summit rock, a sea of clouds below at sunrise, golden light, shallow depth of field, empty scene.",
+   "mov": "Steam rises from the cup, the clouds drift slowly below, very slow camera push in.",
+   "fala": "O tempo, a inteligência artificial calcula. O topo, só você sente."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não sente.",
+  "linha2": "Quem vive é você.",
+  "fala": "A inteligência artificial não sente. Quem vive é você."
+ },
+ "trilha": {
+  "clima": "aventura",
+  "tom": 0,
+  "bpm": 88,
+  "semente": 1
+ }
+}

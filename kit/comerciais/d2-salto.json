@@ -1,0 +1,82 @@
+{
+ "id": "d2-salto",
+ "serie": "D — Adrenalina (abordagem IA vilã) · só Agnes",
+ "titulo": "O primeiro salto",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Qual a chance de um paraquedas não abrir?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "A inteligência artificial sabe a chance de dar errado."
+ },
+ "personagens": {
+  "saltador": "A Brazilian man around fifty, shaved head, grey goatee, tanned skin, wearing a bright blue skydiving jumpsuit with goggles on his forehead, nervous but excited face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [
+    "saltador"
+   ],
+   "img": "Inside a small skydiving airplane, the man sitting next to the open side door with the wind blowing, green farmland far below, bright sunny day, three-quarter view, medium shot.",
+   "mov": "Strong wind blows through the open door, he grips the edge of the door and takes a deep breath, camera shakes slightly.",
+   "fala": "Mas não sabe o que é a porta abrindo a quatro mil metros."
+  },
+  {
+   "id": "c2",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Very wide aerial shot of one tandem skydiving pair as a tiny distant silhouette in free fall high above green Brazilian farmland and a winding river, bright blue sky, scattered white clouds, faces not visible.",
+   "mov": "The tandem skydivers fall through the sky with arms spread, camera falls alongside them.",
+   "fala": "Nem o grito que sai de cinquenta anos de medo."
+  },
+  {
+   "id": "c3",
+   "motor": "agnes",
+   "refs": [],
+   "img": "A colorful red and yellow parachute fully open against a bright blue sky, seen from below, sun flare at the edge, tiny figure hanging under it.",
+   "mov": "The parachute fills with air and swings gently, camera slowly tilts up toward it.",
+   "fala": "Nem o silêncio quando o paraquedas abre."
+  },
+  {
+   "id": "c4",
+   "motor": "agnes",
+   "refs": [
+    "saltador"
+   ],
+   "img": "The man kneeling on the grass of a landing field after the jump, laughing with both fists raised, colorful parachute fabric spread on the grass behind him, sunny afternoon, three-quarter view, medium wide shot.",
+   "mov": "He laughs and raises both fists, then falls back onto the grass laughing, slow camera push in.",
+   "fala": "Nem a vontade de ligar pra todo mundo."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [],
+   "img": "A pair of skydiving goggles lying on the grass next to folded colorful parachute fabric at golden hour, warm low sunlight, shallow depth of field.",
+   "mov": "The grass moves softly in the wind around the goggles, very slow camera push in.",
+   "fala": "O risco, a inteligência artificial calcula. A coragem é sua."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não sente.",
+  "linha2": "Quem vive é você.",
+  "fala": "A inteligência artificial não sente. Quem vive é você."
+ },
+ "trilha": {
+  "clima": "aventura",
+  "tom": 2,
+  "bpm": 92,
+  "semente": 2
+ }
+}

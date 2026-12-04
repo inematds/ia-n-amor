@@ -13,7 +13,8 @@ from scipy.io import wavfile
 
 SR = 48000
 GRAUS = {'I': (0, 4, 7), 'ii': (2, 5, 9), 'IV': (5, 9, 12), 'V': (7, 11, 14), 'vi': (9, 12, 16)}
-CLIMAS = {'esperanca': ['I', 'V', 'vi', 'IV'], 'saudade': ['vi', 'IV', 'I', 'V'], 'ternura': ['I', 'vi', 'IV', 'V']}
+CLIMAS = {'esperanca': ['I', 'V', 'vi', 'IV'], 'saudade': ['vi', 'IV', 'I', 'V'], 'ternura': ['I', 'vi', 'IV', 'V'],
+          'aventura': ['vi', 'V', 'IV', 'V']}  # adrenalina: menor puxando para cima; usar bpm 86–92
 
 
 def hz(semitom, base=261.63):  # Dó central
