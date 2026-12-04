@@ -8,3 +8,4 @@ saida/
 *.env
 __pycache__/
 dub_work/
+voz-ref.wav

@@ -4,7 +4,7 @@ Cada fala é gerada, transcrita (Whisper local) e só é aceita se ≥ 85% igual
 O balbucio que o Chatterbox às vezes solta no fim é cortado.
 Configuração (variáveis de ambiente):
   INEMAVOX   pasta do inemavox (padrão ~/projetos/inemavox)
-  VOZ_REF    wav de referência da SUA voz (10–20 s, limpo)
+  VOZ_REF    wav de referência da SUA voz (10–20 s, limpo); padrão: voz-ref.wav na raiz do projeto
   VOZ_EXAG / VOZ_CFG  expressividade e aderência (padrão 0.6 / 0.6; 0.85/0.35 deixa o "s" chiado)
 Uso:  python3 voz.py saida.wav "texto da fala"
 """
@@ -12,7 +12,7 @@ import difflib, json, os, re, shutil, subprocess, sys, unicodedata, urllib.reque
 from pathlib import Path
 
 INEMAVOX = Path(os.environ.get('INEMAVOX', Path.home() / 'projetos/inemavox'))
-VOZ_REF = os.environ.get('VOZ_REF', str(Path.home() / 'projetos/timesmkt3/media/voice-refs/nei.wav'))
+VOZ_REF = os.environ.get('VOZ_REF', str(Path(__file__).resolve().parent.parent.parent / 'voz-ref.wav'))  # padrão: voz-ref.wav na raiz
 EXAG, CFG = os.environ.get('VOZ_EXAG', '0.6'), os.environ.get('VOZ_CFG', '0.6')
 WHISPER = 'http://127.0.0.1:' + os.environ.get('WHISPER_PORTA', '7871')
 
@@ -66,6 +66,9 @@ def falar(dest, texto, tentativas=3):
     dest = Path(dest)
     if dest.exists():
         return dest
+    if not Path(VOZ_REF).exists():
+        sys.exit(f'falta a voz de referência: grave 10–20 s da sua voz em {VOZ_REF} (ou aponte VOZ_REF), '
+                 f'ou salve a sua gravação pronta em {dest}')
     tmp = dest.parent / ('tmp_' + dest.stem)
     for t in range(1, tentativas + 1):
         shutil.rmtree(tmp, ignore_errors=True)

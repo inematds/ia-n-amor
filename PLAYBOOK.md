@@ -128,7 +128,8 @@ Se ainda trocar, ponha as duas âncoras em `refs` (o limite é 2; com 3 a imagem
 ⚙️ voz local + Whisper
 
 ```bash
-export INEMAVOX=~/projetos/inemavox VOZ_REF=~/minha-voz.wav
+export INEMAVOX=~/projetos/inemavox      # onde está o inemavox
+cp ~/minha-voz.wav voz-ref.wav            # 10–20 s da sua voz, limpa (ou: export VOZ_REF=/caminho/da/voz.wav)
 python3 kit/motor/comercial.py kit/comerciais/<id>.json --ate voz
 ```
 Conferência: cada fala imprime `voz cN.wav (NN%): <o que o Whisper ouviu>` com NN ≥ 85. Se uma fala falhar três vezes, o programa para e diz qual: reescreva a frase no JSON (número por extenso, "ela" em vez de "a IA") e rode de novo.

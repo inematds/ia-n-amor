@@ -46,7 +46,7 @@ kit/
 
 Pré-requisitos: Python 3 + Pillow, ffmpeg (com libass), `AGNES_API_KEY` num `.env`, a CLI `kling`
 (`npm i -g @klingai/cli-global` + `kling login`), um TTS local com a sua voz (usamos o
-[inemavox](https://github.com/inematds) com Chatterbox) e uma música livre de direitos.
+[inemavox](https://github.com/inematds/inemavox) com Chatterbox). A trilha é gerada em código (`trilha.py`); para usar uma música sua, com licença, salve-a em `obra/<id>/musica.wav`.
 
 ## Instalação técnica
 

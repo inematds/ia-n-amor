@@ -7,7 +7,7 @@
 - Corpo do guia PT em obra/guia-corpo.html; CSS/JS da referência em obra/guia-css.txt / guia-js.txt.
 
 ## Falta
-- Montar guia/index.html (head + css + corpo + js), EN/ES, README EN/ES, PLAYBOOK, revisor, workflow Pages, repo público, 200 nas 3 URLs.
+- Revisor independente do guia (em andamento); depois registrar nota. Publicação dos vídeos aguarda o OK do Nei.
 - Publicar (YouTube lives1,3,4,7,11,12 + Telegram INEMA.TDS/INEMA.NCIA) SÓ depois do OK do Nei ao piloto (pergunta pendente).
 
 ## Como retomar (comandos exatos)

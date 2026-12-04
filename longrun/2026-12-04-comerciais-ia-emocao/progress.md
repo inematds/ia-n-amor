@@ -14,3 +14,4 @@
   Defeito leve aceito: B2 c2 — selo vermelho pequeno na interface da câmera do celular (Agnes).
 - Kling total: 760 créditos (2324,8 → 1564,8).
 - Publicação: ESPERANDO aprovação do Nei no piloto (regra protótipo antes do lote).
+- 2026-12-04 01:15 · repo público https://github.com/inematds/ia-n-amor (main) + Pages por workflow; /guia/, /guia/en/, /guia/es/ → 200. PLAYBOOK.md (passo 3 rodado do zero numa cópia limpa). README PT/EN/ES. Revisor independente em andamento.
