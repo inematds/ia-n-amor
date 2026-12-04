@@ -1,0 +1,86 @@
+{
+ "id": "b2-confeitaria",
+ "serie": "B — A IA não é amor, mas pode ser a ponte",
+ "titulo": "A confeitaria da Dona Cida",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Como eu começo a vender os meus bolos?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "Trinta anos fazendo bolo para a festa dos outros."
+ },
+ "personagens": {
+  "cida": "A Brazilian woman around fifty-eight with short curly black hair with grey strands, warm brown skin, wearing a pink apron over a white blouse, kind confident face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "kling",
+   "refs": [
+    "cida"
+   ],
+   "img": "The woman in her small bright home kitchen carefully decorating a beautiful white birthday cake with pink flowers using a piping bag, focused and proud, three-quarter view, clean daylight.",
+   "mov": "She pipes a small pink flower on the cake with precision, then steps back and smiles at her work.",
+   "fala": "Ela sempre teve o talento. Faltava saber por onde começar."
+  },
+  {
+   "id": "c2",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Close-up of a woman's hands holding a smartphone over a kitchen counter, taking a photo of a beautiful decorated cake with pink flowers, the phone screen shows the photo of the cake, flour on the counter, bright daylight, nothing readable on the screen.",
+   "mov": "The hands steady the phone and take the photo, very slow camera push in.",
+   "fala": "A inteligência artificial ajudou com o cardápio, o preço e a primeira postagem."
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "cida"
+   ],
+   "img": "The woman sitting at her kitchen table looking at her smartphone, anxious, chin resting on her hand, cakes on the counter behind her, daylight, three-quarter view.",
+   "mov": "The phone in her hand vibrates, she looks at the screen, her eyes widen and she covers her mouth with joy.",
+   "fala": "Numa terça-feira, chegou o primeiro pedido."
+  },
+  {
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "cida"
+   ],
+   "img": "At the front door of her simple house, the woman hands a white cake box to a young smiling female customer, both smiling, colorful street behind, sunny day, side view.",
+   "mov": "She hands over the cake box, the customer takes it happily and thanks her, both laugh.",
+   "fala": "Depois, o segundo. E o décimo."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [
+    "cida"
+   ],
+   "img": "Wide shot of the woman in her busy small kitchen full of white cake boxes stacked and ready, she stands with arms crossed smiling proudly at them, bright morning light.",
+   "mov": "Slow camera pull back revealing all the cake boxes while she smiles proudly.",
+   "fala": "O bolo sempre foi dela. A inteligência artificial só abriu a porta."
+  }
+ ],
+ "final": {
+  "linha1": "O talento é seu.",
+  "linha2": "A IA só abre a porta.",
+  "fala": "Aprenda a usar a IA no seu negócio. De graça, no inema ponto club."
+ },
+ "trilha": {
+  "clima": "esperanca",
+  "tom": 0,
+  "bpm": 72,
+  "semente": 1
+ }
+}

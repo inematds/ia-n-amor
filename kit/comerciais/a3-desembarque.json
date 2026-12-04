@@ -1,0 +1,89 @@
+{
+ "id": "a3-desembarque",
+ "serie": "A — A IA não sabe (abordagem IA vilã)",
+ "titulo": "O desembarque",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Que horas pousa o voo que vem de Lisboa?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "A IA sabe a hora exata que o avião pousa."
+ },
+ "personagens": {
+  "mae": "A Brazilian woman in her mid fifties, shoulder-length dark hair with some grey, wearing a red cardigan, anxious hopeful face.",
+  "filho": "A Brazilian man around thirty with short dark hair and a short beard, wearing a beige jacket and carrying a backpack."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Inside a modern airport arrivals hall at dusk, through the huge glass window an airplane is landing on the runway with its lights on, blurred people waiting in the foreground, cool blue evening light.",
+   "mov": "The airplane touches down on the runway in the background, people move softly in the foreground, slow camera pan.",
+   "fala": "Sabe o portão, a esteira e até o atraso."
+  },
+  {
+   "id": "c2",
+   "motor": "kling",
+   "refs": [
+    "mae"
+   ],
+   "img": "The mother standing at the arrivals barrier of a bright airport, holding a folded piece of cardboard against her chest with both hands, the blank back of the cardboard facing the camera, looking anxiously toward the doors, three-quarter view.",
+   "mov": "She grips the cardboard tighter, breathes nervously and rises on her toes to look toward the arrival doors.",
+   "fala": "Mas ela não sabe o que é esperar seis anos por um abraço."
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "filho"
+   ],
+   "img": "The automatic sliding doors of the airport arrivals open and the son walks out with a backpack, he stops as he sees someone, emotional smile, bright airport light, medium shot.",
+   "mov": "The son walks through the opening doors, stops, his face breaks into an emotional smile and he starts to run forward.",
+   "fala": "Nem o coração disparando quando a porta abre."
+  },
+  {
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "mae",
+    "filho"
+   ],
+   "img": "The mother and the son hugging tightly in the airport arrivals hall, the mother crying with joy, her eyes closed, his face on her shoulder, people blurred around them, side view.",
+   "mov": "They hold each other tightly and sway slightly, the mother cries and laughs, slow camera orbit around them.",
+   "fala": "A inteligência artificial te diz quando ele chega."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [
+    "mae",
+    "filho"
+   ],
+   "img": "Medium close-up side view in a bright airport hall: the mother in the red cardigan facing her adult son, her two hands gently cupping his bearded cheeks, both smiling with tears in their eyes, foreheads almost touching, people blurred behind.",
+   "mov": "The mother's hands gently caress the son's face, very slow camera push in.",
+   "fala": "O que você sente quando ele chega, ela nunca vai saber."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não é amor.",
+  "linha2": "Quem ama é você.",
+  "fala": "A inteligência artificial não é amor. Quem ama é você."
+ },
+ "trilha": {
+  "clima": "saudade",
+  "tom": -3,
+  "bpm": 62,
+  "semente": 1
+ }
+}

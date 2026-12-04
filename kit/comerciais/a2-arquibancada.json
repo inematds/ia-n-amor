@@ -1,0 +1,86 @@
+{
+ "id": "a2-arquibancada",
+ "serie": "A — A IA não sabe (abordagem IA vilã)",
+ "titulo": "A arquibancada",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Quantos gols meu filho fez nesta temporada?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "A IA sabe quantos gols o seu filho fez."
+ },
+ "personagens": {
+  "pai": "A Brazilian man around forty, short black hair, light stubble, wearing a dark green rain jacket, expressive face.",
+  "filho": "A ten-year-old Brazilian boy with short curly dark hair, wearing a yellow football jersey and black shorts."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Low angle close-up of a child's muddy football boots on wet grass of a simple community football field, heavy rain falling, a football rolling past, evening floodlights reflecting on puddles.",
+   "mov": "The ball rolls past the boots, raindrops splash in the puddles, slow camera push in.",
+   "fala": "Sabe o placar de cada jogo da temporada."
+  },
+  {
+   "id": "c2",
+   "motor": "kling",
+   "refs": [
+    "filho"
+   ],
+   "img": "The ten-year-old boy running with the ball on a muddy community football field under heavy rain at dusk, soaked jersey, determined face, floodlights behind him, side tracking shot.",
+   "mov": "The boy dribbles the ball forward through the rain and mud, splashing water, camera tracks alongside him.",
+   "fala": "Mas ela não sabe o que é gritar o nome do seu filho"
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "pai"
+   ],
+   "img": "The father standing alone in empty concrete bleachers in the heavy rain, no umbrella, soaked, arms raised, shouting with joy and pride, floodlights at dusk, three-quarter view.",
+   "mov": "The father shouts and cheers with both arms up, rain pouring on him, slow camera push in.",
+   "fala": "debaixo de chuva, numa arquibancada vazia."
+  },
+  {
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "pai",
+    "filho"
+   ],
+   "img": "After the match on the muddy field in the rain, the father kneels and hugs the sad soaked boy, father smiling with eyes closed, floodlights, side view.",
+   "mov": "The father pulls the sad boy into a tight hug and gently pats his back, the boy hugs him back, rain falling.",
+   "fala": "Nem o abraço molhado depois do jogo perdido."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Two pairs of muddy shoes side by side drying on the doorstep of a simple Brazilian house at night, a pair of adult sneakers and a pair of child football boots, warm light coming from inside the open door, rain on the street behind.",
+   "mov": "Very slow camera push in on the two pairs of shoes, light rain in the background.",
+   "fala": "O placar, ela guarda. O abraço, só você dá."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não é amor.",
+  "linha2": "Quem ama é você.",
+  "fala": "A inteligência artificial não é amor. Quem ama é você."
+ },
+ "trilha": {
+  "clima": "ternura",
+  "tom": 2,
+  "bpm": 68,
+  "semente": 1
+ }
+}

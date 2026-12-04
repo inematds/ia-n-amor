@@ -1,0 +1,10 @@
+# referência de terceiros (comercial Sonho de Valsa/Lacta): só para análise local, nunca no repo
+video/
+# gerado pelos motores (pesado; os vídeos finais vão para o YouTube)
+obra/
+saida/
+# chaves
+.env
+*.env
+__pycache__/
+dub_work/

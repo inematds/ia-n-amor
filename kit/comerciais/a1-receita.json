@@ -1,0 +1,84 @@
+{
+ "id": "a1-receita",
+ "serie": "A — A IA não sabe (abordagem IA vilã)",
+ "titulo": "A receita da vó",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Qual a receita do bolo de fubá da minha vó?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "A IA sabe a receita do bolo de fubá."
+ },
+ "personagens": {
+  "vo": "A Brazilian grandmother in her seventies with grey hair tied in a bun, warm wrinkled face, light cotton blouse and a floral apron.",
+  "neta_adulta": "A Brazilian woman in her early thirties with long dark wavy hair, simple t-shirt, kind face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Extreme close-up of an old woman's wrinkled hands pouring yellow cornmeal from a cup into a white enamel bowl on a wooden table, a beam of morning sunlight with floating flour dust, simple Brazilian kitchen.",
+   "mov": "Slow camera push in, cornmeal pouring and flour dust floating in the sunbeam, gentle natural motion.",
+   "fala": "Sabe a medida da farinha e o tempo do forno."
+  },
+  {
+   "id": "c2",
+   "motor": "kling",
+   "reusar_img": "obra/teste/cozinha.png",
+   "reusar_clip": "obra/teste/cozinha.mp4",
+   "img": "(reaproveitada do teste)",
+   "mov": "(reaproveitado do teste)",
+   "fala": "Mas a IA não sabe o cheiro da cozinha da vó num domingo de manhã."
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "vo"
+   ],
+   "img": "Close shot from the side: a seven-year-old Brazilian girl's small finger sneaking into a bowl of yellow cake batter while the grandmother pretends to scold her, both laughing, sunny kitchen, morning daylight.",
+   "mov": "The little girl quickly dips her finger in the batter and licks it, the grandmother playfully taps her hand and laughs, slight handheld camera.",
+   "fala": "Nem a mão pequena roubando a massa da tigela."
+  },
+  {
+   "id": "c4",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Close-up of an old worn handwritten recipe notebook lying open on a wooden kitchen table, pages stained with use, a faded old photograph of a smiling young woman tucked between the pages, soft daylight, the handwriting is blurred and unreadable.",
+   "mov": "Very slow camera push in toward the old photograph, a light breeze slightly lifts the page corner.",
+   "fala": "A IA guarda a receita."
+  },
+  {
+   "id": "c5",
+   "motor": "kling",
+   "refs": [
+    "neta_adulta"
+   ],
+   "img": "The adult granddaughter alone in the same simple kitchen years later, three-quarter profile, holding the old recipe notebook against her chest beside a freshly baked cornmeal cake, smiling with teary eyes, morning daylight through the window.",
+   "mov": "She closes her eyes, breathes in the smell of the cake and smiles with tears, slow camera push in.",
+   "fala": "Quem guarda a vó é você."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não é amor.",
+  "linha2": "Quem ama é você.",
+  "fala": "A inteligência artificial não é amor. Quem ama é você."
+ },
+ "trilha": {
+  "clima": "saudade",
+  "tom": 0,
+  "bpm": 64,
+  "semente": 1
+ }
+}

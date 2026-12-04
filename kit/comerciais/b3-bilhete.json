@@ -1,0 +1,88 @@
+{
+ "id": "b3-bilhete",
+ "serie": "B — A IA não é amor, mas pode ser a ponte",
+ "titulo": "O primeiro bilhete do Seu Antônio",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.5
+   ],
+   [
+    "digita",
+    "me insina a escreve"
+   ],
+   [
+    "pausa",
+    1.2
+   ]
+  ],
+  "fala": "Seu Antônio parou de estudar aos nove anos para trabalhar na roça."
+ },
+ "personagens": {
+  "antonio": "A Brazilian countryside man around seventy-eight, deeply tanned weathered skin, white short hair, white stubble, reading glasses, wearing a simple light blue button shirt.",
+  "neta": "A Brazilian young woman around twenty with long straight dark hair, wearing a denim jacket, expressive face."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "kling",
+   "refs": [
+    "antonio"
+   ],
+   "img": "The old countryside man sitting at a simple wooden table in a rural house in the morning, a tablet propped up in front of him, carefully tracing letters with a pencil in a school notebook, concentrating, reading glasses, cool morning daylight from the window, three-quarter view.",
+   "mov": "He looks at the tablet, then carefully writes a letter in the notebook with the pencil, concentrating.",
+   "fala": "Setenta anos depois, ele pediu ajuda para uma IA."
+  },
+  {
+   "id": "c2",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Extreme close-up of an old rough tanned hand slowly writing shaky handwritten letters with a pencil in a lined school notebook, cool morning daylight, the letters are blurry and unreadable.",
+   "mov": "The rough hand slowly traces a letter with the pencil, very slow camera push in.",
+   "fala": "Ela teve paciência para cada letra. Todo dia."
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "antonio"
+   ],
+   "img": "The old countryside man holding his smartphone with both hands close to his face, typing slowly with one finger, proud small smile, reading glasses, rural house, cool daylight.",
+   "mov": "He slowly types with one finger on the phone, presses send, and smiles proudly.",
+   "fala": "Ontem, a neta recebeu uma mensagem escrita por ele."
+  },
+  {
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "neta"
+   ],
+   "img": "The young woman sitting by the window of a city bus, reading a message on her phone, her eyes filling with tears, hand rising to her mouth, daylight, three-quarter view.",
+   "mov": "She reads the message, her eyes fill with tears, she covers her mouth with her hand and smiles while crying.",
+   "fala": "Três palavras. Com erro de ortografia."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [
+    "antonio",
+    "neta"
+   ],
+   "img": "The young woman hugging her old grandfather tightly on the porch of a simple rural house, he holds the school notebook in one hand, both smiling with eyes closed, green countryside behind, golden afternoon light with rim light.",
+   "mov": "They hold each other in a warm hug, she rests her head on his shoulder, very slow camera push in.",
+   "fala": "A inteligência artificial ensinou as letras. O que ele escreveu é dele."
+  }
+ ],
+ "final": {
+  "linha1": "A IA ensina as letras.",
+  "linha2": "O amor é seu.",
+  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+ },
+ "trilha": {
+  "clima": "esperanca",
+  "tom": -5,
+  "bpm": 66,
+  "semente": 1
+ }
+}

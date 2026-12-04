@@ -1,0 +1,105 @@
+{
+ "id": "b1-carta",
+ "serie": "B — A IA não é amor, mas pode ser a ponte",
+ "titulo": "A carta para o pai",
+ "chat": {
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Como eu digo pro meu pai que"
+   ],
+   [
+    "pausa",
+    0.9
+   ],
+   [
+    "apaga",
+    28
+   ],
+   [
+    "pausa",
+    0.6
+   ],
+   [
+    "digita",
+    "Me ajuda a escrever uma carta pro meu pai?"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "Vinte anos sem conseguir dizer."
+ },
+ "personagens": {
+  "filho": "A Brazilian man around forty-two with short dark hair going grey at the temples, light beard, wearing a navy blue sweater, tired gentle face.",
+  "pai": "An elderly Brazilian man around seventy-five with white hair and a white mustache, weathered face, wearing a plaid flannel shirt."
+ },
+ "cenas": [
+  {
+   "id": "c1",
+   "motor": "agnes",
+   "refs": [],
+   "img": "Close-up of a man's hands writing a letter by hand with a blue pen on white paper at a kitchen table at night, a smartphone lying next to the paper with its screen glowing softly, a cup of coffee, cool moonlight from the window, the handwriting is blurred and unreadable.",
+   "mov": "The hand writes slowly on the paper, then pauses, very slow camera push in.",
+   "fala": "A inteligência artificial não sentiu nada por você."
+  },
+  {
+   "id": "c2",
+   "motor": "kling",
+   "refs": [
+    "filho"
+   ],
+   "img": "The man sitting at the kitchen table at night reading the handwritten letter in his hands, three-quarter profile, eyes wet, cool moonlight and a soft screen glow on his face.",
+   "mov": "He reads the letter in silence, swallows, and wipes a tear from his eye with his thumb, slow camera push in.",
+   "fala": "Ela só te ajudou a encontrar as palavras."
+  },
+  {
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "filho"
+   ],
+   "img": "The man standing in front of the wooden door of a simple old house in a small Brazilian town on a sunny afternoon, holding a folded letter, nervous, seen from a three-quarter back angle, colorful facade.",
+   "mov": "He takes a deep breath, hesitates, then knocks on the wooden door, handheld camera behind him.",
+   "fala": "A coragem de bater na porta"
+  },
+  {
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "filho",
+    "pai"
+   ],
+   "img": "On the porch of a simple house on a sunny afternoon, the son reads the letter aloud while his elderly father sits in a chair listening, the father's eyes full of tears, side view of both.",
+   "mov": "The son reads the letter with a trembling voice, the elderly father listens and slowly lowers his head, moved, gentle camera move.",
+   "fala": "e de ler em voz alta foi sua."
+  },
+  {
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [
+    "pai",
+    "filho"
+   ],
+   "img": "Close shot of the elderly father pulling his adult son into a tight hug on the porch, the father's wrinkled hand on the son's back holding the letter, father's eyes closed, sunny afternoon light.",
+   "mov": "The father hugs his son tightly and pats his back, slow camera push in on the hand holding the letter.",
+   "fala": "A inteligência artificial não é amor. Mas pode ser a ponte."
+  }
+ ],
+ "final": {
+  "linha1": "A IA não é amor.",
+  "linha2": "Mas pode ser a ponte.",
+  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+ },
+ "trilha": {
+  "clima": "ternura",
+  "tom": -2,
+  "bpm": 64,
+  "semente": 1
+ }
+}

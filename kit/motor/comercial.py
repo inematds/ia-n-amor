@@ -1,0 +1,238 @@
+"""Comercial emocional de ponta a ponta a partir de um spec JSON (kit/comerciais/<id>.json).
+
+Etapas (idempotentes — rodar de novo só refaz o que falta):
+  ancoras  → Agnes gera o rosto-mãe de cada personagem (consistência entre cenas)
+  imagens  → Agnes gera o 1º quadro de cada cena (com 1–2 âncoras de referência)
+  voz      → narração local, conferida por transcrição (voz.py)
+  clipes   → Kling (gente/emoção) ou Agnes (objeto/detalhe) animam cada quadro
+  graficos → tela fria do chat + cartela final (texto exato, em código)
+  musica   → trilha gerada em código (trilha.py): piano + pad, sem direitos de terceiros
+  montar   → dissolves, narração, legenda, trilha baixa, −14 LUFS → saida/<id>.mp4
+Uso:
+  python3 comercial.py ../comerciais/a1-receita.json [--ate imagens] [--folha]
+"""
+import argparse, json, os, subprocess, sys, threading
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+import agnes, kling, voz, graficos, trilha  # noqa: E402
+
+RAIZ = AQUI.parent.parent  # raiz do projeto (obra/ e saida/ ficam aqui, fora do git)
+X = 0.5                     # duração do dissolve entre segmentos (s)
+LOGO = os.environ.get('LOGO', str(Path.home() / 'projetos/inema-design/marca/logo-inema-club-horizontal-1200.png'))
+ESTILO = ('Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, '
+          'shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural '
+          'color, no text, no letters, no logos, exactly one of each person, natural anatomy.')
+MESMO = 'Same person as in the reference image: same face, same age, same hair, same skin tone, same clothes.'
+ETAPAS = ['ancoras', 'imagens', 'voz', 'clipes', 'graficos', 'musica', 'montar']
+
+
+def sh(*a, **k):
+    subprocess.run([str(x) for x in a], check=True, **k)
+
+
+def ancoras(s, D):
+    (D / 'anc').mkdir(parents=True, exist_ok=True)
+    for nome, prompt in s.get('personagens', {}).items():
+        dest = D / 'anc' / f'{nome}.png'
+        if not dest.exists():
+            agnes.imagem(dest, f'{prompt} Three-quarter view, medium close-up. {ESTILO}')
+
+
+def imagens(s, D):
+    (D / 'img').mkdir(parents=True, exist_ok=True)
+    for c in s['cenas']:
+        dest = D / 'img' / f"{c['id']}.png"
+        if dest.exists():
+            continue
+        if c.get('reusar_img'):
+            sh('cp', RAIZ / c['reusar_img'], dest)
+            continue
+        refs = [D / 'anc' / f'{r}.png' for r in c.get('refs', [])]
+        texto = f"{c['img']} {MESMO if refs else ''} {ESTILO}"
+        agnes.imagem(dest, texto, refs)
+
+
+def falas(s):
+    """Todas as falas em ordem: chat, cenas, final."""
+    out = [('chat', s['chat']['fala'])]
+    out += [(c['id'], c['fala']) for c in s['cenas']]
+    out.append(('final', s['final']['fala']))
+    return out
+
+
+def gerar_voz(s, D):
+    (D / 'voz').mkdir(parents=True, exist_ok=True)
+    for k, txt in falas(s):
+        voz.falar(D / 'voz' / f'{k}.wav', txt)
+
+
+def alvo(D, k, minimo=4.2):
+    """Duração do segmento = fala + respiro (a fala manda no tempo)."""
+    return max(minimo, voz.dur(D / 'voz' / f'{k}.wav') + 1.1)
+
+
+def clipes(s, D):
+    (D / 'clip').mkdir(parents=True, exist_ok=True)
+    trabalhos = []
+    for c in s['cenas']:
+        dest = D / 'clip' / f"{c['id']}.mp4"
+        if dest.exists():
+            continue
+        if c.get('reusar_clip'):
+            sh('cp', RAIZ / c['reusar_clip'], dest)
+            continue
+        seg = alvo(D, c['id']) + X + 0.3
+        img = D / 'img' / f"{c['id']}.png"
+        if c['motor'] == 'kling':
+            trabalhos.append(threading.Thread(target=kling.clipe, args=(dest, img, c['mov'], seg)))
+        else:
+            trabalhos.append(threading.Thread(target=agnes.clipe, args=(dest, img, c['mov'], None, seg)))
+    for t in trabalhos:  # Kling e Agnes em paralelo; a Agnes tem retry de 429 embutido
+        t.start()
+    for t in trabalhos:
+        t.join()
+    faltam = [c['id'] for c in s['cenas'] if not (D / 'clip' / f"{c['id']}.mp4").exists()]
+    if faltam:
+        sys.exit(f'clipes faltando: {faltam} — rode de novo para retomar')
+
+
+def gerar_graficos(s, D):
+    ch = D / 'chat.mp4'
+    if not ch.exists():
+        graficos.chat(ch, s['chat']['roteiro'], cauda=max(0.8, alvo(D, 'chat') - 2.5))
+    ca = D / 'cartela.mp4'
+    if not ca.exists():
+        graficos.cartela(ca, s['final']['linha1'], s['final'].get('linha2', ''), LOGO, alvo(D, 'final', 4.5) + 0.8)
+
+
+def musica(s, D):
+    """Trilha gerada em código (trilha.py): sem direitos de terceiros. Para usar uma faixa sua,
+    ponha o arquivo em obra/<id>/musica.wav antes de rodar."""
+    m = D / 'musica.wav'
+    if m.exists():
+        return
+    t = s.get('trilha', {})
+    total = sum(alvo(D, k) for k, _ in falas(s)) + 6
+    trilha.gerar(m, total, t.get('clima', 'esperanca'), t.get('tom', 0), t.get('bpm', 66), t.get('semente', 1))
+
+
+def _ass_tempo(t):
+    h, r = divmod(t, 3600)
+    m, s_ = divmod(r, 60)
+    return f'{int(h)}:{int(m):02d}:{s_:05.2f}'
+
+
+def montar(s, D, saida):
+    segs = [('chat', D / 'chat.mp4')] + [(c['id'], D / 'clip' / f"{c['id']}.mp4") for c in s['cenas']] \
+        + [('final', D / 'cartela.mp4')]
+    durs = [alvo(D, 'chat') + 0.4] + [alvo(D, c['id']) for c in s['cenas']] + [voz.dur(D / 'cartela.mp4')]
+    durs[-1] = min(durs[-1], voz.dur(D / 'cartela.mp4'))
+    inicios, t = [], 0.0
+    for d in durs:
+        inicios.append(t)
+        t += d - X
+    total = inicios[-1] + durs[-1]
+
+    # vídeo: normaliza cada segmento para a duração alvo (câmera lenta ≤ 1,3x; senão congela o fim)
+    filtros, rotulos = [], []
+    for i, ((k, arq), d) in enumerate(zip(segs, durs)):
+        real = voz.dur(arq)
+        fator = min(1.3, d / real) if real < d else 1.0
+        filtros.append(f'[{i}:v]setpts={fator:.4f}*PTS,fps=30,scale=1920:1080:force_original_aspect_ratio=increase,'
+                       f'crop=1920:1080,setsar=1,tpad=stop_mode=clone:stop_duration=3,trim=0:{d:.3f},'
+                       f'setpts=PTS-STARTPTS,format=yuv420p[v{i}]')
+        rotulos.append(f'v{i}')
+    cur = rotulos[0]
+    for i in range(1, len(segs)):
+        off = inicios[i]
+        filtros.append(f'[{cur}][{rotulos[i]}]xfade=transition=fade:duration={X}:offset={off:.3f}[x{i}]')
+        cur = f'x{i}'
+
+    # legenda (frase inteira, como no comercial de TV)
+    ass = D / 'legenda.ass'
+    linhas = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1920', 'PlayResY: 1080', '',
+              '[V4+ Styles]',
+              'Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, '
+              'Outline, Shadow, Alignment, MarginL, MarginR, MarginV',
+              'Style: L,Montserrat ExtraBold,46,&H00FFFFFF,&H00101010,&H80000000,0,1,2.2,1.5,2,160,160,70', '',
+              '[Events]', 'Format: Layer, Start, End, Style, Text']
+    vozes = []
+    for (k, _), ini, d in zip(segs, inicios, durs):
+        w = D / 'voz' / f'{k}.wav'
+        a = ini + (0.55 if k != 'chat' else 0.9)
+        vozes.append((w, a))
+        txt = dict(falas(s))[k]
+        if k != 'final':  # a cartela já mostra a frase
+            linhas.append(f'Dialogue: 0,{_ass_tempo(a)},{_ass_tempo(a + voz.dur(w) + 0.2)},L,{txt}')
+    ass.write_text('\n'.join(linhas) + '\n')
+    filtros.append(f"[{cur}]ass='{ass}'[vout]")
+
+    # áudio: vozes nos tempos + trilha baixa com fade, tudo a −14 LUFS
+    n = len(segs)
+    entradas = [x for _, arq in segs for x in ('-i', arq)]
+    for w, _ in vozes:
+        entradas += ['-i', w]
+    entradas += ['-stream_loop', '-1', '-i', D / 'musica.wav']
+    am = []
+    for j, (_, a) in enumerate(vozes):
+        ms = int(a * 1000)
+        am.append(f'[{n + j}:a]aresample=48000,adelay={ms}|{ms},apad[a{j}]')
+    mi = n + len(vozes)
+    vol = s.get('musica_vol', 0.35)
+    am.append(f'[{mi}:a]aresample=48000,atrim=0:{total:.3f},volume={vol},afade=t=in:d=1.5,'
+              f'afade=t=out:st={total - 2.5:.3f}:d=2.5[mus]')
+    am.append(''.join(f'[a{j}]' for j in range(len(vozes))) + f'[mus]amix=inputs={len(vozes) + 1}:normalize=0,'
+              f'atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]')
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    sh('ffmpeg', '-y', '-loglevel', 'error', *entradas, '-filter_complex', ';'.join(filtros + am),
+       '-map', '[vout]', '-map', '[aout]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+       '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', f'{total:.3f}', saida)
+    ajustar_volume(saida)
+    print(f'✔ {saida} ({total:.1f}s)', flush=True)
+
+
+def lufs(arq):
+    r = subprocess.run(['ffmpeg', '-nostats', '-i', str(arq), '-af', 'ebur128', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    return float(r.split('Summary:')[1].split('I:')[1].split('LUFS')[0])
+
+
+def ajustar_volume(saida, alvo_lufs=-14.0):
+    """O loudnorm de uma passada fica ~2 dB abaixo; corrige com ganho fixo (o vídeo é só copiado)."""
+    dif = alvo_lufs - lufs(saida)
+    if abs(dif) < 0.5:
+        return
+    tmp = saida.with_suffix('.tmp.mp4')
+    sh('ffmpeg', '-y', '-loglevel', 'error', '-i', saida, '-c:v', 'copy', '-af',
+       f'volume={dif:.2f}dB,alimiter=limit=0.89:level=false', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp)
+    tmp.replace(saida)
+
+
+def folha(arq, dest):
+    sh('ffmpeg', '-v', 'error', '-y', '-i', arq, '-vf', 'fps=1/2.5,scale=480:-1,tile=4x4', '-frames:v', '1', dest)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('spec')
+    ap.add_argument('--ate', choices=ETAPAS, default='montar')
+    ap.add_argument('--folha', action='store_true')
+    x = ap.parse_args()
+    s = json.loads(Path(x.spec).read_text())
+    D = RAIZ / 'obra' / s['id']
+    D.mkdir(parents=True, exist_ok=True)
+    funcs = {'ancoras': ancoras, 'imagens': imagens, 'voz': gerar_voz, 'clipes': clipes,
+             'graficos': gerar_graficos, 'musica': musica}
+    for e in ETAPAS:
+        print(f'— {e}', flush=True)
+        if e == 'montar':
+            montar(s, D, RAIZ / 'saida' / f"{s['id']}.mp4")
+        else:
+            funcs[e](s, D)
+        if e == x.ate:
+            break
+    if x.folha and (RAIZ / 'saida' / f"{s['id']}.mp4").exists():
+        folha(RAIZ / 'saida' / f"{s['id']}.mp4", D / 'folha.jpg')
+        print(f'folha: {D / "folha.jpg"}')
