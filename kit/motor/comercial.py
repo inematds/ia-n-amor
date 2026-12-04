@@ -19,7 +19,8 @@ sys.path.insert(0, str(AQUI))
 import agnes, kling, voz, graficos, trilha  # noqa: E402
 
 RAIZ = AQUI.parent.parent  # raiz do projeto (obra/ e saida/ ficam aqui, fora do git)
-X = 0.5                     # duração do dissolve entre segmentos (s)
+X = 0.7                     # duração do dissolve entre segmentos (s)
+ENTRA = 0.2                 # a voz da cena entra ainda na fusão: o som puxa a imagem seguinte
 LOGO = os.environ.get('LOGO', str(Path.home() / 'projetos/inema-design/marca/logo-inema-club-horizontal-1200.png'))
 ESTILO = ('Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, '
           'shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural '
@@ -101,7 +102,8 @@ def clipes(s, D):
 def gerar_graficos(s, D):
     ch = D / 'chat.mp4'
     if not ch.exists():
-        graficos.chat(ch, s['chat']['roteiro'], cauda=max(0.8, alvo(D, 'chat') - 2.5))
+        graficos.chat(ch, s['chat']['roteiro'], cauda=max(0.8, alvo(D, 'chat') - 2.5),
+                      manchete=s['chat'].get('manchete'))
     ca = D / 'cartela.mp4'
     if not ca.exists():
         graficos.cartela(ca, s['final']['linha1'], s['final'].get('linha2', ''), LOGO, alvo(D, 'final', 4.5) + 0.8)
@@ -114,8 +116,10 @@ def musica(s, D):
     if m.exists():
         return
     t = s.get('trilha', {})
-    total = sum(alvo(D, k) for k, _ in falas(s)) + 6
-    trilha.gerar(m, total, t.get('clima', 'esperanca'), t.get('tom', 0), t.get('bpm', 66), t.get('semente', 1))
+    _, _, inicios, total = tempos(s, D)
+    # arco: a música muda a cada cena, acento em cada corte, pancada na cartela
+    trilha.arco(m, inicios[1:-1], inicios[-1], total, t.get('clima', 'esperanca'), t.get('tom', 0),
+                t.get('bpm', 66), t.get('semente', 1))
 
 
 def _ass_tempo(t):
@@ -124,16 +128,20 @@ def _ass_tempo(t):
     return f'{int(h)}:{int(m):02d}:{s_:05.2f}'
 
 
-def montar(s, D, saida):
+def tempos(s, D):
+    """Segmentos, durações, inícios e total do comercial (a voz manda no tempo)."""
     segs = [('chat', D / 'chat.mp4')] + [(c['id'], D / 'clip' / f"{c['id']}.mp4") for c in s['cenas']] \
         + [('final', D / 'cartela.mp4')]
     durs = [max(alvo(D, 'chat') + 0.4, voz.dur(D / 'chat.mp4'))] + [alvo(D, c['id']) for c in s['cenas']] + [voz.dur(D / 'cartela.mp4')]
-    durs[-1] = min(durs[-1], voz.dur(D / 'cartela.mp4'))
     inicios, t = [], 0.0
     for d in durs:
         inicios.append(t)
         t += d - X
-    total = inicios[-1] + durs[-1]
+    return segs, durs, inicios, inicios[-1] + durs[-1]
+
+
+def montar(s, D, saida):
+    segs, durs, inicios, total = tempos(s, D)
 
     # vídeo: normaliza cada segmento para a duração alvo (câmera lenta ≤ 1,3x; senão congela o fim)
     filtros, rotulos = [], []
@@ -161,7 +169,7 @@ def montar(s, D, saida):
     vozes = []
     for (k, _), ini, d in zip(segs, inicios, durs):
         w = D / 'voz' / f'{k}.wav'
-        a = ini + (0.55 if k != 'chat' else 0.9)
+        a = ini + (ENTRA if k != 'chat' else 1.0)
         vozes.append((w, a))
         txt = dict(falas(s))[k]
         if k != 'final':  # a cartela já mostra a frase
@@ -180,11 +188,14 @@ def montar(s, D, saida):
         ms = int(a * 1000)
         am.append(f'[{n + j}:a]aresample=48000,adelay={ms}|{ms},apad[a{j}]')
     mi = n + len(vozes)
-    vol = s.get('musica_vol', 0.35)
-    am.append(f'[{mi}:a]aresample=48000,atrim=0:{total:.3f},volume={vol},afade=t=in:d=1.5,'
+    vol = s.get('musica_vol', 0.8)
+    am.append(f'[{mi}:a]aresample=48000,atrim=0:{total:.3f},volume={vol},'
               f'afade=t=out:st={total - 2.5:.3f}:d=2.5[mus]')
-    am.append(''.join(f'[a{j}]' for j in range(len(vozes))) + f'[mus]amix=inputs={len(vozes) + 1}:normalize=0,'
-              f'atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]')
+    # a música abaixa sozinha quando a voz fala e cresce nos respiros (sidechain)
+    am.append(''.join(f'[a{j}]' for j in range(len(vozes))) + f'amix=inputs={len(vozes)}:normalize=0,'
+              f'atrim=0:{total:.3f},asplit=2[vz][vzc]')
+    am.append('[mus][vzc]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=650[musd]')
+    am.append(f'[vz][musd]amix=inputs=2:normalize=0,atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[aout]')
     saida.parent.mkdir(parents=True, exist_ok=True)
     sh('ffmpeg', '-y', '-loglevel', 'error', *entradas, '-filter_complex', ';'.join(filtros + am),
        '-map', '[vout]', '-map', '[aout]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p',

@@ -42,8 +42,9 @@ def _fundo_frio():
     return Image.composite(claro, base, v)
 
 
-def chat(dest, roteiro, cauda=0.8):
-    """roteiro: [["digita", texto], ["pausa", s], ["apaga", n_chars]] — cursor piscando."""
+def chat(dest, roteiro, cauda=0.8, manchete=None):
+    """manchete: chamada em faixa amarela no topo (entra com um 'tranco' nos primeiros quadros).
+    roteiro: [["digita", texto], ["pausa", s], ["apaga", n_chars]] — cursor piscando."""
     fundo = _fundo_frio()
     f = fonte(F_TXT, 38)
     estados = []  # (texto, n_frames)
@@ -63,9 +64,18 @@ def chat(dest, roteiro, cauda=0.8):
 
     bx0, by0, bx1, by1 = 360, 470, 1560, 560
 
+    fm = fonte(str(Path.home() / '.local/share/fonts/Montserrat-Black.ttf'), 104)
+
     def quadro(t, i):
         im = fundo.copy()
         d = ImageDraw.Draw(im)
+        if manchete:
+            esc = 1.0 if i >= 6 else 1.18 - 0.03 * i  # entra grande e assenta em 0,2 s
+            tw = d.textlength(manchete, font=fm) * esc
+            fx = fonte(str(Path.home() / '.local/share/fonts/Montserrat-Black.ttf'), int(104 * esc))
+            cy = 300
+            d.rectangle((W / 2 - tw / 2 - 50, cy - 78 * esc, W / 2 + tw / 2 + 50, cy + 78 * esc), fill=(250, 204, 21))
+            d.text((W // 2, cy), manchete, font=fx, fill=(12, 12, 16), anchor='mm')
         d.rounded_rectangle((bx0, by0, bx1, by1), radius=45, fill=(20, 22, 29), outline=(150, 154, 166), width=2)
         d.text((bx0 + 34, by0 + 18), '+', font=fonte(F_TXT, 44), fill=(170, 172, 182))
         vazio = not t

@@ -33,7 +33,8 @@
     0.6
    ]
   ],
-  "fala": "Vinte anos sem conseguir dizer."
+  "fala": "Vinte anos sem conseguir dizer.",
+  "manchete": "A IA É O VILÃO"
  },
  "personagens": {
   "filho": "A Brazilian man around forty-two with short dark hair going grey at the temples, light beard, wearing a navy blue sweater, tired gentle face.",
@@ -94,7 +95,7 @@
  "final": {
   "linha1": "A IA não é amor.",
   "linha2": "Mas pode ser a ponte.",
-  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+  "fala": "Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club."
  },
  "trilha": {
   "clima": "ternura",

@@ -9,7 +9,7 @@ Narração e textos de tela ficam em português.
 
 Digite: `Que horas pousa o voo que vem de Lisboa?`
 
-Narração: “A IA sabe a hora exata que o avião pousa.”
+Narração: “A inteligência artificial sabe a hora exata que o avião pousa.”
 
 ## 2. Personagens (gere primeiro, uma imagem por pessoa)
 

@@ -3,8 +3,22 @@
  "serie": "C — Amor jovem (abordagem IA vilã)",
  "titulo": "Não correspondido",
  "chat": {
-  "roteiro": [["pausa", 0.4], ["digita", "Escreve uma mensagem perfeita pra ela gostar de mim"], ["pausa", 0.6]],
-  "fala": "A inteligência artificial escreve a mensagem perfeita."
+  "roteiro": [
+   [
+    "pausa",
+    0.4
+   ],
+   [
+    "digita",
+    "Escreve uma mensagem perfeita pra ela gostar de mim"
+   ],
+   [
+    "pausa",
+    0.6
+   ]
+  ],
+  "fala": "A inteligência artificial escreve a mensagem perfeita.",
+  "manchete": "A IA É O VILÃO"
  },
  "personagens": {
   "ele": "A Brazilian young man around nineteen, short black hair with a low fade, dark skin, wearing a grey hoodie, gentle nervous face.",
@@ -13,31 +27,51 @@
  },
  "cenas": [
   {
-   "id": "c1", "motor": "kling", "refs": ["ele"],
+   "id": "c1",
+   "motor": "kling",
+   "refs": [
+    "ele"
+   ],
    "img": "The young man sitting on the edge of his bed at night holding a smartphone, the screen glow lighting his face, thumb hovering over the screen, cool blue night light from the window, three-quarter view, the phone screen is not visible.",
    "mov": "He reads the screen, hesitates, slowly shakes his head, deletes the message and puts the phone down with a deep breath, slow camera push in.",
    "fala": "Ele apagou. Quis dizer com a própria voz."
   },
   {
-   "id": "c2", "motor": "kling", "refs": ["ele", "ela"],
+   "id": "c2",
+   "motor": "kling",
+   "refs": [
+    "ele",
+    "ela"
+   ],
    "img": "In front of a university entrance on a sunny afternoon, the young man talking to the young woman, she holds the strap of her backpack and smiles kindly but sadly, side view of both, medium shot, other students blurred in the background.",
    "mov": "She gently shakes her head and touches his arm with a kind, sad smile, he nods and looks down, slow camera push in.",
    "fala": "Mas nenhuma palavra faz alguém sentir o que não sente."
   },
   {
-   "id": "c3", "motor": "kling", "refs": ["ele"],
+   "id": "c3",
+   "motor": "kling",
+   "refs": [
+    "ele"
+   ],
    "img": "The young man riding a bicycle alone along an empty road beside a lake at sunset, wide side shot, golden light, long shadows, calm water.",
    "mov": "He pedals slowly, then stops pedaling and coasts, looking at the horizon, camera tracks alongside him.",
    "fala": "Dói. E doer faz parte de ter coragem."
   },
   {
-   "id": "c4", "motor": "kling", "refs": ["ele", "amigo"],
+   "id": "c4",
+   "motor": "kling",
+   "refs": [
+    "ele",
+    "amigo"
+   ],
    "img": "At dusk the young man arrives with his bicycle at the gate of a simple Brazilian house where his friend is sitting on the curb waiting with two popsicles, warm street lamp light, three-quarter view, medium wide shot.",
    "mov": "The friend stands up, hands him a popsicle and puts an arm around his shoulders, the young man gives a small smile, gentle camera push in.",
    "fala": "Ainda bem que tem quem fique."
   },
   {
-   "id": "c5", "motor": "agnes", "refs": [],
+   "id": "c5",
+   "motor": "agnes",
+   "refs": [],
    "img": "Close-up of a bicycle leaning on a low painted wall of a Brazilian street at dusk, two popsicle sticks resting on top of the wall, warm street lamp light, shallow depth of field.",
    "mov": "Very slow camera push in, a moth circles the street lamp, warm evening light.",
    "fala": "A mensagem, a inteligência artificial escreve. A coragem é sua."
@@ -48,5 +82,10 @@
   "linha2": "Quem ama é você.",
   "fala": "A inteligência artificial não é amor. Quem ama é você."
  },
- "trilha": {"clima": "saudade", "tom": -1, "bpm": 64, "semente": 2}
+ "trilha": {
+  "clima": "saudade",
+  "tom": -1,
+  "bpm": 64,
+  "semente": 2
+ }
 }

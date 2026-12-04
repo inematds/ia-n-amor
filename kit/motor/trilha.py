@@ -87,6 +87,149 @@ def gerar(dest, seg=45, clima='esperanca', tom=0, bpm=66, semente=1):
     return dest
 
 
+# ---------------------------------------------------------------------------------------------
+# ARCO: trilha que muda a cada cena (pedido do Nei, 04/12: "nas cenas a música mudando").
+# Camadas entram por intensidade; cada corte ganha um acento; tom sobe no clímax; riser + pancada
+# na cartela e acorde final aberto. Tudo sintetizado: sem direitos de terceiros, sem API.
+# ---------------------------------------------------------------------------------------------
+
+def _lp(x, fc):
+    """Passa-baixa de 1 polo aplicado 2x (corta o 'chiado' da serra)."""
+    from scipy.signal import lfilter
+    a = np.exp(-2 * np.pi * fc / SR)
+    for _ in range(2):
+        x = lfilter([1 - a], [1, -a], x)
+    return x
+
+
+def cordas(fs, dur, ataque=1.4):
+    """Naipe de cordas: serras desafinadas (7 vozes por nota), filtradas, com vibrato lento."""
+    t = np.arange(int(dur * SR)) / SR
+    rng = np.random.default_rng(len(fs))
+    s = np.zeros_like(t)
+    for f in fs:
+        for d in np.linspace(-0.006, 0.006, 7):
+            ff = f * (1 + d) * (1 + 0.002 * np.sin(2 * np.pi * 5.2 * t + rng.random() * 6))
+            fase = np.cumsum(ff) / SR
+            s += 2 * (fase % 1) - 1
+    s = _lp(s / (len(fs) * 7), 2400)
+    env = np.minimum(1, t / ataque) * np.minimum(1, (dur - t) / 0.9)
+    return s * env
+
+
+def tambor(vel=1.0, grave=1.0):
+    """Taiko/bumbo de cinema: varredura 110→42 Hz + estalo."""
+    d = 1.6
+    t = np.arange(int(d * SR)) / SR
+    f = 42 + 68 * np.exp(-t * 18) * grave
+    corpo = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3.2)
+    estalo = np.random.default_rng(1).normal(0, 1, len(t)) * np.exp(-t * 60) * 0.25
+    return vel * (corpo + _lp(estalo, 3000))
+
+
+def riser(dur):
+    """Ruído que sobe (respiração antes da pancada)."""
+    t = np.arange(int(dur * SR)) / SR
+    r = np.random.default_rng(2).normal(0, 1, len(t))
+    r = _lp(r, 5000) * (t / dur) ** 2.2
+    return 0.5 * r
+
+
+def _sala(x, seg_ir=2.6):
+    """Reverb de sala por convolução com cauda de ruído (deixa o som 'grande')."""
+    from scipy.signal import fftconvolve
+    n = int(seg_ir * SR)
+    ir = np.random.default_rng(3).normal(0, 1, n) * np.exp(-np.arange(n) / SR * 2.6)
+    ir = _lp(ir, 4500)
+    ir /= np.sqrt(np.sum(ir ** 2))
+    return fftconvolve(x, ir)[:len(x)]
+
+
+def arco(dest, cortes, final, total, clima='esperanca', tom=0, bpm=66, semente=1):
+    """cortes: inícios (s) de cada cena; final: início da cartela; total: duração (s).
+    Intensidade por trecho: chat 0 → cenas 1..N crescendo → cartela = pancada e resolução."""
+    rng = np.random.default_rng(semente)
+    batida = 60 / bpm
+    compasso = 4 * batida
+    N = int((total + 4) * SR)
+    seco, molhado = np.zeros(N), np.zeros(N)
+    prog = CLIMAS[clima]
+    marcos = [0.0] + list(cortes) + [final, total]
+    nivel_de = lambda t: next((i for i in range(len(marcos) - 1) if marcos[i] <= t < marcos[i + 1]), len(marcos) - 2)
+    n_cenas = len(cortes)
+    clima_ = max(1, n_cenas - 1)  # cena do clímax (penúltima)
+
+    def poe(buf, x, t0, g=1.0):
+        a = int(max(0, t0) * SR)
+        if a >= N:
+            return
+        buf[a:a + len(x)] += g * x[:N - a]
+
+    t, i = 0.0, 0
+    while t < final:
+        nv = nivel_de(t)               # 0 = chat; 1..n = cena; n+1 = cartela
+        sobe = 2 if nv >= clima_ else 0  # muda de tom no clímax: a música "abre"
+        grau = GRAUS[prog[i % len(prog)]]
+        k = tom + sobe
+        dur_c = min(compasso, final - t) + 1.0
+        # baixo de piano sempre; pad desde a cena 1; cordas da cena 2; tambor no clímax
+        poe(molhado, piano(hz(k + grau[0] - 24), compasso + 1, 0.30 if nv else 0.18), t)
+        if nv == 0:  # chat: batida de coração e notas soltas, quase nada
+            for b in (0, 1):
+                poe(seco, tambor(0.22, 0.4), t + b * 2 * batida)
+                poe(seco, tambor(0.14, 0.4), t + b * 2 * batida + 0.28)
+            poe(molhado, piano(hz(k + grau[2]), 3, 0.10), t + batida)
+        else:
+            notas = [grau[0], grau[1], grau[2], grau[1] + 12, grau[2], grau[1], grau[0] + 12, grau[2]]
+            for j, n in enumerate(notas):
+                if rng.random() < 0.15:
+                    continue
+                poe(molhado, piano(hz(k + n), 2.6, 0.12 + 0.05 * rng.random() + 0.02 * nv), t + j * batida / 2 + rng.normal(0, 0.01))
+            poe(molhado, pad([hz(k + g - 12) for g in grau], dur_c) * (1 + 0.4 * nv), t)
+        if nv >= 2:
+            ganho = min(1.0, 0.35 + 0.22 * (nv - 2))
+            poe(molhado, cordas([hz(k + g - 12) for g in grau] + [hz(k + grau[2])], dur_c, 0.8) * 0.5 * ganho, t)
+        if nv >= clima_:
+            poe(seco, tambor(0.9), t)
+            poe(seco, tambor(0.55), t + 2 * batida)
+            poe(molhado, cordas([hz(k + grau[2] + 12)], dur_c, 0.5) * 0.22, t)  # violino agudo
+        t += compasso
+        i += 1
+
+    # acento em cada corte: o corte de cena "respira" junto com a música
+    for c, tc in enumerate(cortes):
+        if c > 0:
+            poe(seco, tambor(0.35 + 0.1 * c, 0.8), tc - 0.05)
+    # riser + pancada + acorde final aberto na cartela
+    poe(seco, riser(1.6), final - 1.6)
+    poe(seco, tambor(1.3, 1.2), final)
+    poe(seco, tambor(0.9, 0.7), final + 0.02)
+    g = GRAUS['I']
+    k = tom + 2
+    fim = total - final + 2.5
+    poe(molhado, cordas([hz(k + x - 12) for x in g] + [hz(k + g[0])], fim, 0.3) * 0.6, final)
+    poe(molhado, piano(hz(k + g[0] - 24), fim, 0.4), final)
+    for j, n in enumerate((g[0], g[1], g[2], g[0] + 12)):
+        poe(molhado, piano(hz(k + n + 12), fim, 0.18), final + 0.35 * j + 0.4)
+
+    x = seco + _sala(molhado) * 0.9 + molhado * 0.5
+    # curva de intensidade: chat baixo → cada cena um degrau acima → pico na pancada da cartela
+    pts_t = [0.0] + [c + 0.3 for c in cortes] + [final - 0.05, final + 0.05, total + 4]
+    pts_g = [0.5] + [0.38 + 0.62 * (j / max(1, n_cenas - 1)) for j in range(n_cenas)] + [1.0, 1.25, 0.9]
+    x = x * np.interp(np.arange(N) / SR, pts_t, pts_g)
+    x = x[:int(total * SR)]
+    x = x / (np.max(np.abs(x)) + 1e-9) * 0.85
+    dest = Path(dest)
+    tmp = dest.with_suffix('.seco.wav')
+    est = np.stack([x, np.roll(x, int(0.011 * SR))], axis=1)
+    wavfile.write(tmp, SR, (est * 32767).astype(np.int16))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(tmp), '-af',
+                    f'afade=t=in:d=0.6,afade=t=out:st={max(0, total - 2.5):.2f}:d=2.5',
+                    '-ar', '48000', str(dest)], check=True)
+    tmp.unlink()
+    return dest
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('saida')

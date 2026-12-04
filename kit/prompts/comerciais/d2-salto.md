@@ -38,7 +38,7 @@ Narração: “Mas não sabe o que é a porta abrindo a quatro mil metros.”
 
 Imagem (primeiro quadro):
 ```
-Wide aerial shot of a tandem skydiving pair in free fall high above green Brazilian farmland and a winding river, small figures against the bright blue sky, scattered white clouds. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
+Very wide aerial shot of one tandem skydiving pair as a tiny distant silhouette in free fall high above green Brazilian farmland and a winding river, bright blue sky, scattered white clouds, faces not visible. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
 ```
 Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```

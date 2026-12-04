@@ -37,7 +37,7 @@ Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
 He looks at the tablet, then carefully writes a letter in the notebook with the pencil, concentrating.
 ```
-Narração: “Setenta anos depois, ele pediu ajuda para uma IA.”
+Narração: “Setenta anos depois, ele pediu ajuda para uma inteligência artificial.”
 
 ### Cena 2 · Agnes (grátis)
 
@@ -91,7 +91,7 @@ Narração: “A inteligência artificial ensinou as letras. O que ele escreveu 
 
 Texto na tela: **A IA ensina as letras.** O amor é seu.
 
-Narração: “Aprenda a usar a IA a seu favor. De graça, no inema ponto club.”
+Narração: “Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club.”
 
 ## 5. Montagem
 

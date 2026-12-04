@@ -17,7 +17,8 @@
     0.6
    ]
   ],
-  "fala": "A IA sabe a receita do bolo de fubá."
+  "fala": "A inteligência artificial sabe a receita do bolo de fubá.",
+  "manchete": "A IA É O VILÃO"
  },
  "personagens": {
   "vo": "A Brazilian grandmother in her seventies with grey hair tied in a bun, warm wrinkled face, light cotton blouse and a floral apron.",
@@ -39,7 +40,7 @@
    "reusar_clip": "obra/teste/cozinha.mp4",
    "img": "(reaproveitada do teste)",
    "mov": "(reaproveitado do teste)",
-   "fala": "Mas a IA não sabe o cheiro da cozinha da vó num domingo de manhã."
+   "fala": "Mas não sabe o cheiro da cozinha da vó no domingo."
   },
   {
    "id": "c3",
@@ -57,7 +58,7 @@
    "refs": [],
    "img": "Close-up of an old worn handwritten recipe notebook lying open on a wooden kitchen table, pages stained with use, a faded old photograph of a smiling young woman tucked between the pages, soft daylight, the handwriting is blurred and unreadable.",
    "mov": "Very slow camera push in toward the old photograph, a light breeze slightly lifts the page corner.",
-   "fala": "A IA guarda a receita."
+   "fala": "A inteligência artificial guarda a receita."
   },
   {
    "id": "c5",

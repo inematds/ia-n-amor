@@ -17,7 +17,8 @@
     1.2
    ]
   ],
-  "fala": "Seu Antônio parou de estudar aos nove anos para trabalhar na roça."
+  "fala": "Seu Antônio parou de estudar aos nove anos para trabalhar na roça.",
+  "manchete": "A IA É O VILÃO"
  },
  "personagens": {
   "antonio": "A Brazilian countryside man around seventy-eight, deeply tanned weathered skin, white short hair, white stubble, reading glasses, wearing a simple light blue button shirt.",
@@ -32,7 +33,7 @@
    ],
    "img": "The old countryside man sitting at a simple wooden table in a rural house in the morning, a tablet propped up in front of him, carefully tracing letters with a pencil in a school notebook, concentrating, reading glasses, cool morning daylight from the window, three-quarter view.",
    "mov": "He looks at the tablet, then carefully writes a letter in the notebook with the pencil, concentrating.",
-   "fala": "Setenta anos depois, ele pediu ajuda para uma IA."
+   "fala": "Setenta anos depois, ele pediu ajuda para uma inteligência artificial."
   },
   {
    "id": "c2",
@@ -77,7 +78,7 @@
  "final": {
   "linha1": "A IA ensina as letras.",
   "linha2": "O amor é seu.",
-  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+  "fala": "Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club."
  },
  "trilha": {
   "clima": "esperanca",

@@ -17,7 +17,8 @@
     0.6
    ]
   ],
-  "fala": "Sessenta anos olhando o mar da areia."
+  "fala": "Sessenta anos olhando o mar da areia.",
+  "manchete": "A IA É O VILÃO"
  },
  "personagens": {
   "surfista": "A Brazilian woman around sixty, short silver hair, tanned skin with smile lines, wearing a black long-sleeve wetsuit, warm determined face."
@@ -75,7 +76,7 @@
  "final": {
   "linha1": "A IA não sente.",
   "linha2": "Mas pode te dar o empurrão.",
-  "fala": "Aprenda a usar a IA a seu favor. De graça, no inema ponto club."
+  "fala": "Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club."
  },
  "trilha": {
   "clima": "aventura",

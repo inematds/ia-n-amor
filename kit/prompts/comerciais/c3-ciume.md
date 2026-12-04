@@ -55,7 +55,7 @@ Narração: “A inteligência artificial não sente por você. Mas te ajudou a 
 
 Imagem (primeiro quadro):
 ```
-The young man sitting on the park bench explaining something with open gentle hands, slightly embarrassed smile, soft morning light through the leaves, three-quarter view, medium close-up. Same person as in the reference image: same face, same age, same hair, same skin tone, same clothes. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
+Outdoors in a sunny city park, the young man sitting on a wooden park bench under a big tree, explaining something with open gentle hands, slightly embarrassed smile, green trees and dappled morning sunlight behind him, three-quarter view, medium close-up. Same person as in the reference image: same face, same age, same hair, same skin tone, same clothes. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
 ```
 Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
@@ -91,7 +91,7 @@ Narração: “A inteligência artificial não é amor. Mas pode ser a ponte.”
 
 Texto na tela: **A IA não é amor.** Mas pode ser a ponte.
 
-Narração: “Aprenda a usar a IA a seu favor. De graça, no inema ponto club.”
+Narração: “Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club.”
 
 ## 5. Montagem
 

@@ -91,7 +91,7 @@ Narração: “A inteligência artificial não é amor. Mas pode ser a ponte.”
 
 Texto na tela: **A IA não é amor.** Mas pode ser a ponte.
 
-Narração: “Aprenda a usar a IA a seu favor. De graça, no inema ponto club.”
+Narração: “Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club.”
 
 ## 5. Montagem
 

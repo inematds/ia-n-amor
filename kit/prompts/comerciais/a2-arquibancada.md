@@ -9,7 +9,7 @@ Narração e textos de tela ficam em português.
 
 Digite: `Quantos gols meu filho fez nesta temporada?`
 
-Narração: “A IA sabe quantos gols o seu filho fez.”
+Narração: “A inteligência artificial sabe quantos gols o seu filho fez.”
 
 ## 2. Personagens (gere primeiro, uma imagem por pessoa)
 

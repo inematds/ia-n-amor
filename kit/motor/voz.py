@@ -1,4 +1,5 @@
-"""Narração com voz clonada LOCAL (Chatterbox pelo inemavox) + conferência por transcrição.
+"""Narração: ElevenLabs (voz pronta, mais emoção) ou voz clonada LOCAL (Chatterbox pelo inemavox),
+sempre conferida por transcrição.
 
 Cada fala é gerada, transcrita (Whisper local) e só é aceita se ≥ 85% igual ao texto; senão refaz (até 3x).
 O balbucio que o Chatterbox às vezes solta no fim é cortado.
@@ -6,6 +7,11 @@ Configuração (variáveis de ambiente):
   INEMAVOX   pasta do inemavox (padrão ~/projetos/inemavox)
   VOZ_REF    wav de referência da SUA voz (10–20 s, limpo); padrão: voz-ref.wav na raiz do projeto
   VOZ_EXAG / VOZ_CFG  expressividade e aderência (padrão 0.6 / 0.6; 0.85/0.35 deixa o "s" chiado)
+  VOZ_MOTOR  "elevenlabs" ou "chatterbox" (padrão chatterbox)
+  ELEVEN_VOZ id da voz no ElevenLabs (padrão: Ana, feminina brasileira); ELEVEN_MODELO (padrão eleven_v3)
+  ELEVEN_TAGS marcas de interpretação do eleven_v3 (padrão "[emotional] [softly]")
+  ELEVENLABS_API_KEY  chave (variável ou ELEVEN_ENV=/caminho/.env; nunca imprima)
+Na fala escreva "inteligência artificial", não "IA": a sigla sai mal pronunciada nas duas vozes.
 Uso:  python3 voz.py saida.wav "texto da fala"
 """
 import difflib, json, os, re, shutil, subprocess, sys, unicodedata, urllib.request
@@ -14,6 +20,10 @@ from pathlib import Path
 INEMAVOX = Path(os.environ.get('INEMAVOX', Path.home() / 'projetos/inemavox'))
 VOZ_REF = os.environ.get('VOZ_REF', str(Path(__file__).resolve().parent.parent.parent / 'voz-ref.wav'))  # padrão: voz-ref.wav na raiz
 EXAG, CFG = os.environ.get('VOZ_EXAG', '0.6'), os.environ.get('VOZ_CFG', '0.6')
+MOTOR = os.environ.get('VOZ_MOTOR', 'chatterbox')
+ELEVEN_VOZ = os.environ.get('ELEVEN_VOZ', 'vibfi5nlk3hs8Mtvf9Oy')
+ELEVEN_MODELO = os.environ.get('ELEVEN_MODELO', 'eleven_v3')
+ELEVEN_TAGS = os.environ.get('ELEVEN_TAGS', '[emotional] [softly]')
 WHISPER = 'http://127.0.0.1:' + os.environ.get('WHISPER_PORTA', '7871')
 
 
@@ -42,7 +52,7 @@ def extenso(n):
 
 
 # grafias que o Whisper troca sem a voz ter errado ("vó" sai "avó", "IA" sai "Ia")
-EQUIV = {'avo': 'vo'}
+EQUIV = {'avo': 'vo', 'pra': 'para'}
 
 
 def palavras(wav, pasta):
@@ -62,27 +72,62 @@ def palavras(wav, pasta):
     return [w for s in segs for w in s.get('words', [])]
 
 
+def _chave_eleven():
+    if os.environ.get('ELEVENLABS_API_KEY'):
+        return os.environ['ELEVENLABS_API_KEY']
+    for c in (os.environ.get('ELEVEN_ENV', ''), Path.home() / 'projetos/openpcbotv2/.env'):
+        if c and Path(c).exists():
+            for linha in Path(c).read_text().splitlines():
+                if linha.startswith('ELEVENLABS_API_KEY='):
+                    return linha.split('=', 1)[1].strip().strip('"\'')
+    sys.exit('ELEVENLABS_API_KEY não encontrada')
+
+
+def _eleven(texto, wav):
+    """Uma fala pelo ElevenLabs → wav 44,1 kHz."""
+    tags = ELEVEN_TAGS + ' ' if ELEVEN_MODELO == 'eleven_v3' else ''
+    st = {'stability': 0.5} if ELEVEN_MODELO == 'eleven_v3' else {'stability': 0.35, 'similarity_boost': 0.8, 'style': 0.35}
+    body = json.dumps({'text': tags + texto, 'model_id': ELEVEN_MODELO, 'voice_settings': st, 'language_code': 'pt'}).encode()
+    r = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOZ}?output_format=mp3_44100_128',
+                               data=body, headers={'xi-api-key': _chave_eleven(), 'Content-Type': 'application/json'})
+    mp3 = wav.with_suffix('.mp3')
+    mp3.write_bytes(urllib.request.urlopen(r, timeout=180).read())
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(mp3), str(wav)], check=True)
+
+
 def falar(dest, texto, tentativas=3):
     dest = Path(dest)
     if dest.exists():
         return dest
+    if MOTOR == 'elevenlabs':
+        return _falar(dest, texto, tentativas)
     if not Path(VOZ_REF).exists():
         sys.exit(f'falta a voz de referência: grave 10–20 s da sua voz em {VOZ_REF} (ou aponte VOZ_REF), '
                  f'ou salve a sua gravação pronta em {dest}')
+    return _falar(dest, texto, tentativas)
+
+
+def _falar(dest, texto, tentativas):
     tmp = dest.parent / ('tmp_' + dest.stem)
     for t in range(1, tentativas + 1):
         shutil.rmtree(tmp, ignore_errors=True)
         tmp.mkdir(parents=True)
-        with open(tmp / 'log.txt', 'w') as lg:
+        g = tmp / 'generated.wav'
+        if MOTOR == 'elevenlabs':
+            try:
+                _eleven(texto, g)
+            except Exception as e:
+                print(f'  voz: ElevenLabs falhou ({type(e).__name__}) na tentativa {t}', flush=True)
+        else:
+          with open(tmp / 'log.txt', 'w') as lg:
             subprocess.run(['timeout', '900', 'python3', 'tts_direct.py', '--text', texto, '--lang', 'pt',
                             '--engine', 'chatterbox', '--ref', VOZ_REF, '--outdir', str(tmp),
                             '--exaggeration', EXAG, '--cfg-weight', CFG, '--temperature', '0.7'],
                            cwd=INEMAVOX, stdout=lg, stderr=lg)
-        g = tmp / 'generated.wav'
         if not g.exists():
             print(f'  voz: falhou a geração (tentativa {t}); veja {tmp}/log.txt', flush=True)
             continue
-        ps = palavras(g, tmp)
+        ps = palavras(g, tmp.resolve())
         ouvido = ' '.join(w['word'].strip() for w in ps)
         esperado = norm(texto)
         hits = [w for w in ps if norm(w['word'])[-1:] == esperado[-1:]]

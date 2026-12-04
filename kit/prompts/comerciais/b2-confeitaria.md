@@ -86,7 +86,7 @@ Narração: “O bolo sempre foi dela. A inteligência artificial só abriu a po
 
 Texto na tela: **O talento é seu.** A IA só abre a porta.
 
-Narração: “Aprenda a usar a IA no seu negócio. De graça, no inema ponto club.”
+Narração: “Aprenda a usar a inteligência artificial no seu negócio. De graça, no inema ponto club.”
 
 ## 5. Montagem
 

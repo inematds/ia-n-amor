@@ -9,7 +9,7 @@ Narração e textos de tela ficam em português.
 
 Digite: `Qual a receita do bolo de fubá da minha vó?`
 
-Narração: “A IA sabe a receita do bolo de fubá.”
+Narração: “A inteligência artificial sabe a receita do bolo de fubá.”
 
 ## 2. Personagens (gere primeiro, uma imagem por pessoa)
 
@@ -49,7 +49,7 @@ Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
 (reaproveitado do teste)
 ```
-Narração: “Mas a IA não sabe o cheiro da cozinha da vó num domingo de manhã.”
+Narração: “Mas a inteligência artificial não sabe o cheiro da cozinha da vó num domingo de manhã.”
 
 ### Cena 3 · Kling (rosto e gesto) · referência: vo
 
@@ -73,7 +73,7 @@ Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
 Very slow camera push in toward the old photograph, a light breeze slightly lifts the page corner.
 ```
-Narração: “A IA guarda a receita.”
+Narração: “A inteligência artificial guarda a receita.”
 
 ### Cena 5 · Kling (rosto e gesto) · referência: neta_adulta
 

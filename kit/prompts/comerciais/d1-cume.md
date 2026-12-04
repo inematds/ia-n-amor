@@ -74,7 +74,7 @@ Narração: “Nem o choro que vem sem pedir licença.”
 
 Imagem (primeiro quadro):
 ```
-A red knit beanie and a steaming metal thermos cup resting on a summit rock, a sea of clouds below at sunrise, golden light, shallow depth of field. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
+Still life with no people: a red knit beanie and a steaming metal thermos cup resting on a summit rock, a sea of clouds below at sunrise, golden light, shallow depth of field, empty scene. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
 ```
 Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```

@@ -15,3 +15,5 @@
 - Kling total: 760 créditos (2324,8 → 1564,8).
 - Publicação: ESPERANDO aprovação do Nei no piloto (regra protótipo antes do lote).
 - 2026-12-04 01:15 · repo público https://github.com/inematds/ia-n-amor (main) + Pages por workflow; /guia/, /guia/en/, /guia/es/ → 200. PLAYBOOK.md (passo 3 rodado do zero numa cópia limpa). README PT/EN/ES. Revisor independente em andamento.
+- 2026-12-04 · guia no ar com correções de 2 revisores (notas 5 e 6, reprovados só pelos vídeos ainda não publicados); caminho só-celular; commit d1efb09. Falta: OK do Nei → publicar 6 vídeos → links no guia → revisor final.
+- 2026-12-04 · piloto novo A1 (voz Ana ElevenLabs, manchete, trilha arco, J-cut, sidechain) → v3 msg 2227; 32,7 s, −14,1 LUFS, yuv420p. Amostras de voz ana/amanda/michele → v3 msgs 2224–2226. Aguarda escolha da voz + OK do piloto antes dos 11 restantes.

@@ -46,11 +46,11 @@ She walks into the gentle waves with the board, water splashing around her legs,
 ```
 Narração: “Mas entrar no mar com medo foi ela.”
 
-### Cena 3 · Agnes (grátis)
+### Cena 3 · Agnes (grátis) · referência: surfista
 
 Imagem (primeiro quadro):
 ```
-Wide shot of a small gentle wave breaking on a Brazilian beach at sunrise, a small surfer figure falling off a longboard into the white water, spray glowing in the golden light. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
+Wide shot of a small gentle wave breaking on a Brazilian beach at sunrise, the silver-haired woman in a black long-sleeve wetsuit falling off a long white surfboard into the white water, spray glowing in golden light, seen from a distance. Same person as in the reference image: same face, same age, same hair, same skin tone, same clothes. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
 ```
 Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
@@ -74,7 +74,7 @@ Narração: “E ficar de pé, pela primeira vez.”
 
 Imagem (primeiro quadro):
 ```
-A wet white longboard standing upright in the sand at sunrise, a line of footprints leading from it to the sea, golden light, shallow depth of field. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
+A wet white surfboard with a single fin standing upright stuck in the sand at sunrise, no wheels, a line of footprints leading from it to the sea, golden light, shallow depth of field, no people. Cinematic film still from an emotional Brazilian TV commercial, shot on 35mm anamorphic lens, shallow depth of field, photorealistic natural skin texture, natural cinematic light, vivid but natural color, no text, no letters, no logos, exactly one of each person, natural anatomy.
 ```
 Movimento (imagem → vídeo, 5 s, 720p, sem áudio):
 ```
@@ -86,7 +86,7 @@ Narração: “A inteligência artificial não sente. Mas pode te dar o empurrã
 
 Texto na tela: **A IA não sente.** Mas pode te dar o empurrão.
 
-Narração: “Aprenda a usar a IA a seu favor. De graça, no inema ponto club.”
+Narração: “Aprenda a usar a inteligência artificial a seu favor. De graça, no inema ponto club.”
 
 ## 5. Montagem
 
