@@ -127,7 +127,7 @@ def _ass_tempo(t):
 def montar(s, D, saida):
     segs = [('chat', D / 'chat.mp4')] + [(c['id'], D / 'clip' / f"{c['id']}.mp4") for c in s['cenas']] \
         + [('final', D / 'cartela.mp4')]
-    durs = [alvo(D, 'chat') + 0.4] + [alvo(D, c['id']) for c in s['cenas']] + [voz.dur(D / 'cartela.mp4')]
+    durs = [max(alvo(D, 'chat') + 0.4, voz.dur(D / 'chat.mp4'))] + [alvo(D, c['id']) for c in s['cenas']] + [voz.dur(D / 'cartela.mp4')]
     durs[-1] = min(durs[-1], voz.dur(D / 'cartela.mp4'))
     inicios, t = [], 0.0
     for d in durs:
