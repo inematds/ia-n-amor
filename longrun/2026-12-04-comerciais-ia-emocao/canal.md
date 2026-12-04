@@ -16,3 +16,4 @@ Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 - 2026-12-04 · armadilha · comercial.py pula arquivos que existem (voz/*.wav, chat.mp4, cartela.mp4, musica.wav): ao refazer, mover para obra/<id>/v1/.
 - 2026-12-04 · fato · ElevenLabs: ELEVENLABS_API_KEY/VOICE_ID em ~/projetos/openpcbotv2/.env; autorizado SÓ para narração. Música continua em código.
 - 2026-12-04 · armadilha · Conferência de voz reprova "pra"→"para" do transcritor: acrescentar equivalência.
+- 2026-12-04 · aprendizado · Nível da música: não mexer em musica_vol para salto interno; trilha.nivelar() controla. Variantes michele/amanda não têm spec: rodar só comercial.musica + comercial.montar com D=obra/a1-receita-<voz>.

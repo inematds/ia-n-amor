@@ -15,3 +15,6 @@
 cd ~/projetos/ia-n-amor
 python3 kit/motor/comercial.py kit/comerciais/a1-receita.json --ate montar
 ```
+
+## 04/12 04h — ponto atual
+- Último: música nivelada e A1 Michele/Amanda reenviados ao v3. Esperando o Nei: OK do piloto, voz (Michele x Amanda) e CTA. Depois: os outros 11 e publicação.

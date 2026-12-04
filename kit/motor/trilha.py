@@ -145,6 +145,20 @@ def _sala(x, seg_ir=2.6):
     return fftconvolve(x, ir)[:len(x)]
 
 
+def nivelar(x, cortes, final, total, base=-29.0):
+    """Regra do Nei (04/12: "a música sobe muito de nível"): a cena muda pelo timbre (camadas),
+    não pelo volume. Da 1ª cena à última o nível sobe no máximo 4 dB, a cartela mais 1 dB.
+    O trecho do chat (antes da 1ª cena) fica como está."""
+    from scipy.ndimage import uniform_filter1d
+    t = np.arange(len(x)) / SR
+    env = np.sqrt(np.maximum(uniform_filter1d(x ** 2, int(1.5 * SR)), 1e-8))
+    alvo_db = np.interp(t, [cortes[0], cortes[-1] + 1, final, total], [base, base + 4, base + 5, base + 5])
+    g_db = np.clip(alvo_db - 20 * np.log10(env), -16, 8)
+    g_db *= np.clip((t - cortes[0]) / 1.2, 0, 1)  # entra suave depois do chat
+    g_db = uniform_filter1d(g_db, int(0.4 * SR))
+    return np.clip(x * 10 ** (g_db / 20), -0.98, 0.98)
+
+
 def arco(dest, cortes, final, total, clima='esperanca', tom=0, bpm=66, semente=1):
     """cortes: inícios (s) de cada cena; final: início da cartela; total: duração (s).
     Intensidade por trecho: chat 0 → cenas 1..N crescendo → cartela = pancada e resolução."""
@@ -219,6 +233,8 @@ def arco(dest, cortes, final, total, clima='esperanca', tom=0, bpm=66, semente=1
     x = x * np.interp(np.arange(N) / SR, pts_t, pts_g)
     x = x[:int(total * SR)]
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.85
+    if n_cenas:
+        x = nivelar(x, list(cortes), final, total)
     dest = Path(dest)
     tmp = dest.with_suffix('.seco.wav')
     est = np.stack([x, np.roll(x, int(0.011 * SR))], axis=1)
