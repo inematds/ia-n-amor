@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 06/12/2026 | Fila do YouTube tratava o limite diário de envios do canal ("exceeded the number of videos") como erro comum e tentava os outros 14 vídeos; unit do timer com `Environment=CANAIS=lives11 lives12` sem aspas passava só o lives11 | reconhecer o limite e pular só aquele canal no dia; aspas no Environment | infra |
 | 04/12/2026 | Loop de publicação no YouTube pulava vídeos ('arquivo não encontrado: 2-confeitaria.mp4'): o yt-pubx dentro do `while read` comia o stdin do arquivo de planos | `</dev/null` na chamada do yt-pubx (obra/yt-publica3.sh) | infra |
 | 04/12/2026 | Agnes vídeo: cota grátis do dia acabou no meio do lote (HTTP 429 'quota', 1 pedido/5 min); 3 vídeos D falharam | fila entre processos em agnes.clipe (lock + carimbo, 305 s) e não desistir em 429 de cota | infra |
 | 04/12/2026 | Música subia demais na 2ª metade (cena do bolo): cordas, tambor, troca de tom e ganho se somavam (~14 dB) | `trilha.nivelar()`: cena muda por timbre; 1ª → última cena sobe no máx. 4 dB, cartela +1 | prompt |
