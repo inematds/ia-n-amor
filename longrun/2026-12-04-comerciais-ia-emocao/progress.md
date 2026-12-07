@@ -131,3 +131,4 @@
   - a3-desembarque 916 lives12 https://www.youtube.com/watch?v=Joe_rD36H1c
   - b1-carta 169 lives12 https://www.youtube.com/watch?v=liGy--NstEo
   - b1-carta 916 lives12 https://www.youtube.com/watch?v=sMfKmJPqRP0
+- 2026-12-06 23:30 · guia: seção Estratégia (o que a IA não consegue + 6 prompts, kit/prompts/05) e Kit barato (--modo imagens, demo A1) em PT/EN/ES (b816330); portal 645de53 / inemabuscas be30f9c / pro da2bfb8; post no INEMA.NCIA tópico 1220 agendado 23:58 (obra/posta-ncia-kit.sh, log obra/logs/posta-ncia-kit.log); lives11/lives12: OAuth vencido (LIMITES)
