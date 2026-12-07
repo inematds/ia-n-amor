@@ -70,6 +70,7 @@ Los requisitos previos (versiones probadas), el costo medido, el árbol de archi
 | 6 | Pantalla del chat, cartela y música | `… --ate musica` | ⚙️ |
 | 7 | Montar (disolvencia, subtítulos, −14 LUFS) y sacar la hoja de contacto | `… --folha` | ⚙️ ffmpeg |
 | 8 | Mirar la hoja y el video; rehacer solo la escena torcida (borra su archivo y ejecuta de nuevo) | — | 🧠 |
+| 7b | **Kit barato (solo imágenes y voz, sin Kling):** se salta el paso 5; cada escena es una imagen fija con movimiento de cámara hecho en código | `… --modo imagens [--formato 916] --folha` → `saida/<id>[-916]-imagens.mp4` | ⚙️ ffmpeg |
 | 9 | Publicar (YouTube, Telegram) | `yt-pubx` / tema en Telegram | ⚙️ |
 
 Costo medido: Kling `v3_0_turbo` 720p = **8 créditos por segundo** (un clip de 5 s = 40). Agnes: gratis, cola lenta.

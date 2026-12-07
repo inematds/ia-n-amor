@@ -40,8 +40,9 @@ kit/
 │   ├── kling.py       # clipe de rosto/emoção — Kling pela SUA assinatura (CLI oficial)
 │   ├── voz.py         # narração com voz clonada local + conferência por transcrição
 │   └── graficos.py    # tela fria do chat e cartela final (texto exato, em código)
-├── comerciais/        # os 6 roteiros em JSON (a1…a3, b1…b3) — copie um para fazer o seu
-└── prompts/           # roteiro, imagem e movimento, IA vilã no seu projeto, coragem e capacidade
+├── comerciais/        # os 12 roteiros em JSON (a1…d3) — copie um para fazer o seu
+└── prompts/           # roteiro, imagem e movimento, IA vilã no seu projeto, coragem e capacidade,
+                       # e 05: o que a IA não consegue (estratégia + 6 prompts)
 ```
 
 Pré-requisitos: Python 3 + Pillow, ffmpeg (com libass), `AGNES_API_KEY` num `.env`, a CLI `kling`
@@ -70,7 +71,10 @@ Pré-requisitos (versões testadas), custo medido, a árvore de arquivos e cada 
 | 6 | Tela do chat, cartela e música | `… --ate musica` | ⚙️ |
 | 7 | Montar (dissolve, legenda, −14 LUFS) e tirar a folha de contato | `… --folha` | ⚙️ ffmpeg |
 | 8 | Olhar a folha e o vídeo; refazer só a cena torta (apague o arquivo dela e rode de novo) | — | 🧠 |
+| 7b | **Kit barato (só imagens e voz, sem Kling):** pula o passo 5; cada cena vira imagem parada com movimento de câmera em código | `… --modo imagens [--formato 916] --folha` → `saida/<id>[-916]-imagens.mp4` | ⚙️ ffmpeg |
 | 9 | Publicar (YouTube, Telegram) | `yt-pubx` / tópico no Telegram | ⚙️ |
+
+Modo só imagens: custo de vídeo zero; o comercial de 39 s monta em ~25 s depois das imagens e da voz. Câmera por cena no spec: `"camera": "aproxima" | "afasta" | "lado" | "sobe"` (padrão: alterna).
 
 Custo medido: Kling `v3_0_turbo` 720p = **8 créditos por segundo** (um clipe de 5 s = 40). Agnes: grátis, fila lenta.
 

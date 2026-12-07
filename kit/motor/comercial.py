@@ -250,6 +250,35 @@ def clipes_916(s, G):
         sys.exit(f'clipes 9:16 faltando: {faltam} — rode de novo para retomar')
 
 
+CAMERAS = ['aproxima', 'lado', 'afasta', 'sobe']
+
+
+def clipe_imagem(img, dest, seg, camera):
+    """Modo barato: a imagem parada ganha um movimento de câmera em código (sem gerador de vídeo).
+    Escala para 2x antes do zoompan para o movimento não tremer."""
+    n = max(2, round(seg * 30))
+    p = f'(on/{n})'
+    e = f'({p}*{p}*(3-2*{p}))'  # começa e termina devagar
+    cx, cy = 'iw/2-(iw/zoom/2)', 'ih/2-(ih/zoom/2)'
+    z, x, y = {'aproxima': (f'1+0.14*{e}', cx, cy),
+               'afasta': (f'1.14-0.14*{e}', cx, cy),
+               'lado': ('1.14', f'(iw-iw/zoom)*{e}', cy),
+               'sobe': ('1.14', cx, f'(ih-ih/zoom)*(1-{e})')}[camera]
+    vf = (f'scale={2 * W}:{2 * H}:force_original_aspect_ratio=increase,crop={2 * W}:{2 * H},'
+          f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps=30,format=yuv420p")
+    sh('ffmpeg', '-v', 'error', '-y', '-i', img, '-vf', vf, '-frames:v', n, '-c:v', 'libx264', '-crf', '18',
+       '-preset', 'medium', dest)
+
+
+def clipes_imagens(s, B):
+    (B / 'clip').mkdir(parents=True, exist_ok=True)
+    for i, c in enumerate(s['cenas']):
+        dest = B / 'clip' / f"{c['id']}.mp4"
+        if not dest.exists():
+            cam = c.get('camera', CAMERAS[i % len(CAMERAS)])
+            clipe_imagem(B / 'img' / f"{c['id']}.png", dest, alvo(B, c['id']) + X + 0.3, cam)
+
+
 def lufs(arq):
     r = subprocess.run(['ffmpeg', '-nostats', '-i', str(arq), '-af', 'ebur128', '-f', 'null', '-'],
                        capture_output=True, text=True).stderr
@@ -277,10 +306,41 @@ if __name__ == '__main__':
     ap.add_argument('--ate', choices=ETAPAS, default='montar')
     ap.add_argument('--folha', action='store_true')
     ap.add_argument('--formato', choices=['169', '916'], default='169')
+    ap.add_argument('--modo', choices=['video', 'imagens'], default='video',
+                    help='imagens = kit barato: só imagens + movimento de câmera em código + voz (sem Kling)')
     x = ap.parse_args()
     s = json.loads(Path(x.spec).read_text())
     D = RAIZ / 'obra' / s['id']
     D.mkdir(parents=True, exist_ok=True)
+    if x.modo == 'imagens':
+        vert = x.formato == '916'
+        if vert:
+            W, H = 1080, 1920
+            graficos.W, graficos.H = W, H
+        base = D / 'v916' if vert else D
+        B = base / 'imagens'
+        (base / 'img').mkdir(parents=True, exist_ok=True)
+        B.mkdir(parents=True, exist_ok=True)
+        if vert and not (base / 'voz').exists():
+            (base / 'voz').symlink_to(D / 'voz')
+        for sub in ('voz', 'img'):  # reaproveita voz e imagens; refaz só clipes, gráficos, música e montagem
+            if not (B / sub).exists():
+                (B / sub).symlink_to(base / sub)
+        out = RAIZ / 'saida' / f"{s['id']}{'-916' if vert else ''}-imagens.mp4"
+        etapas = {'ancoras': lambda: ancoras(s, D),
+                  'imagens': lambda: (imagens(s, D), imagens_916(s, D, base) if vert else None),
+                  'voz': lambda: gerar_voz(s, D), 'clipes': lambda: clipes_imagens(s, B),
+                  'graficos': lambda: gerar_graficos(s, B), 'musica': lambda: musica(s, B),
+                  'montar': lambda: montar(s, B, out)}
+        for e in ETAPAS:
+            print(f'— {e} (só imagens)', flush=True)
+            etapas[e]()
+            if e == x.ate:
+                break
+        if x.folha and out.exists():
+            folha(out, B / 'folha.jpg')
+            print(f'folha: {B / "folha.jpg"}')
+        sys.exit(0)
     if x.formato == '916':
         W, H = 1080, 1920
         graficos.W, graficos.H = W, H

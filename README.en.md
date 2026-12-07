@@ -70,6 +70,7 @@ Prerequisites (tested versions), measured cost, the file tree, and each step wit
 | 6 | Chat screen, end card, and music | `… --ate musica` | ⚙️ |
 | 7 | Assemble (dissolve, subtitles, −14 LUFS) and pull the contact sheet | `… --folha` | ⚙️ ffmpeg |
 | 8 | Review the sheet and the video; redo only the bad scene (delete its file and run again) | — | 🧠 |
+| 7b | **Budget kit (images and voice only, no Kling):** skips step 5; each scene becomes a still image with a camera move done in code | `… --modo imagens [--formato 916] --folha` → `saida/<id>[-916]-imagens.mp4` | ⚙️ ffmpeg |
 | 9 | Publish (YouTube, Telegram) | `yt-pubx` / Telegram topic | ⚙️ |
 
 Measured cost: Kling `v3_0_turbo` 720p = **8 credits per second** (a 5 s clip = 40). Agnes: free, slow queue.
