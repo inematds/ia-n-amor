@@ -232,15 +232,17 @@ def imagens_916(s, D, G):
             agnes.imagem(dest, f"{VERT} {c['img']} {ESTILO}", [D / 'img' / f"{c['id']}.png"], size='736x1312')
 
 
-def clipes_916(s, G):
-    """Vertical: tudo na Agnes (grátis); o Kling dobraria o custo e passaria do teto do projeto."""
+def clipes_916(s, G, motor='agnes'):
+    """Vertical: Agnes (grátis) por padrão; --motor916 kling anima todas as cenas no Kling
+    (Nei, 07/12/2026: "faça eles novamente usando o kling" / "quero 9x16"), em obra/<id>/v916k."""
     (G / 'clip').mkdir(parents=True, exist_ok=True)
     ts = []
     for c in s['cenas']:
         dest = G / 'clip' / f"{c['id']}.mp4"
         if not dest.exists():
-            ts.append(threading.Thread(target=agnes.clipe, args=(dest, G / 'img' / f"{c['id']}.png", c['mov'], None,
-                                                                 alvo(G, c['id']) + X + 0.3)))
+            img, seg = G / 'img' / f"{c['id']}.png", alvo(G, c['id']) + X + 0.3
+            ts.append(threading.Thread(target=kling.clipe, args=(dest, img, c['mov'], seg)) if motor == 'kling' else
+                      threading.Thread(target=agnes.clipe, args=(dest, img, c['mov'], None, seg)))
     for t in ts:
         t.start()
     for t in ts:
@@ -308,6 +310,8 @@ if __name__ == '__main__':
     ap.add_argument('--formato', choices=['169', '916'], default='169')
     ap.add_argument('--modo', choices=['video', 'imagens'], default='video',
                     help='imagens = kit barato: só imagens + movimento de câmera em código + voz (sem Kling)')
+    ap.add_argument('--motor916', choices=['agnes', 'kling'], default='agnes',
+                    help='kling = clipes 9:16 no Kling (obra/<id>/v916k, saida/<id>-916-kling.mp4)')
     x = ap.parse_args()
     s = json.loads(Path(x.spec).read_text())
     D = RAIZ / 'obra' / s['id']
@@ -344,22 +348,27 @@ if __name__ == '__main__':
     if x.formato == '916':
         W, H = 1080, 1920
         graficos.W, graficos.H = W, H
-        G = D / 'v916'
+        k = x.motor916 == 'kling'
+        G = D / ('v916k' if k else 'v916')
         G.mkdir(exist_ok=True)
         for sub in ('voz', 'anc'):
             if not (G / sub).exists():
                 (G / sub).symlink_to(D / sub)
+        if k and not (G / 'img').exists():  # mesmas imagens verticais da versão Agnes
+            (D / 'v916' / 'img').mkdir(parents=True, exist_ok=True)
+            (G / 'img').symlink_to(D / 'v916' / 'img')
+        out916 = RAIZ / 'saida' / f"{s['id']}-916{'-kling' if k else ''}.mp4"
         etapas = {'ancoras': lambda: ancoras(s, D), 'imagens': lambda: (imagens(s, D), imagens_916(s, D, G)),
-                  'voz': lambda: gerar_voz(s, D), 'clipes': lambda: clipes_916(s, G),
+                  'voz': lambda: gerar_voz(s, D), 'clipes': lambda: clipes_916(s, G, x.motor916),
                   'graficos': lambda: gerar_graficos(s, G), 'musica': lambda: musica(s, G),
-                  'montar': lambda: montar(s, G, RAIZ / 'saida' / f"{s['id']}-916.mp4")}
+                  'montar': lambda: montar(s, G, out916)}
         for e in ETAPAS:
             print(f'— {e} (9:16)', flush=True)
             etapas[e]()
             if e == x.ate:
                 break
-        if x.folha and (RAIZ / 'saida' / f"{s['id']}-916.mp4").exists():
-            sh('ffmpeg', '-v', 'error', '-y', '-i', RAIZ / 'saida' / f"{s['id']}-916.mp4", '-vf',
+        if x.folha and out916.exists():
+            sh('ffmpeg', '-v', 'error', '-y', '-i', out916, '-vf',
                'fps=1/2.5,scale=270:-1,tile=8x2', '-frames:v', '1', G / 'folha.jpg')
             print(f'folha: {G / "folha.jpg"}')
         sys.exit(0)
