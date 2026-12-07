@@ -132,3 +132,4 @@
   - b1-carta 169 lives12 https://www.youtube.com/watch?v=liGy--NstEo
   - b1-carta 916 lives12 https://www.youtube.com/watch?v=sMfKmJPqRP0
 - 2026-12-06 23:30 · guia: seção Estratégia (o que a IA não consegue + 6 prompts, kit/prompts/05) e Kit barato (--modo imagens, demo A1) em PT/EN/ES (b816330); portal 645de53 / inemabuscas be30f9c / pro da2bfb8; post no INEMA.NCIA tópico 1220 agendado 23:58 (obra/posta-ncia-kit.sh, log obra/logs/posta-ncia-kit.log); lives11/lives12: OAuth vencido (LIMITES)
+- 2026-12-07 · Nei pediu refazer com Kling e publicar distribuindo em todos os lives. Custo medido: Agnes→Kling 16:9 = 1456 créditos (só D = 680); 9:16 todo no Kling = 2776; saldo 1028.8, teto 1500 já com 1296 gastos. Parado esperando escopo/teto (nada gasto).
