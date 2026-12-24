@@ -49,6 +49,28 @@ Pré-requisitos: Python 3 + Pillow, ffmpeg (com libass), `AGNES_API_KEY` num `.e
 (`npm i -g @klingai/cli-global` + `kling login`), um TTS local com a sua voz (usamos o
 [inemavox](https://github.com/inematds/inemavox) com Chatterbox). A trilha é gerada em código (`trilha.py`); para usar uma música sua, com licença, salve-a em `obra/<id>/musica.wav`.
 
+## O que vem no kit
+
+Este kit serve para você fazer um comercial curto que emociona, com a sua história, usando a IA na produção sem fingir que ela sente. Para isso, você recebe:
+
+**As peças principais**
+
+- **[12 roteiros de comercial](kit/comerciais)**: trazem a pergunta no chat, cinco cenas, as falas e a frase final; você copia um e troca pela sua história.
+- **[12 fichas de prompts prontos](kit/prompts/comerciais)**: mostram, cena a cena, o que colar no gerador de imagem e de vídeo, a narração e a ordem de montagem.
+- **[Prompt de roteiro](kit/prompts/01-roteiro-comercial.md)**: guia a sua IA a escrever um comercial de 30 a 40 segundos, com abertura no chat, cinco cenas e frase final.
+- **[Prompts de imagem e movimento](kit/prompts/02-imagem-e-movimento.md)**: ensinam a pedir cada cena, a manter o rosto parecido entre elas e a escolher o gerador de cada clipe.
+- **[A IA vilã no seu projeto](kit/prompts/03-ia-vila-no-seu-projeto.md)**: ajuda a achar o que só o seu negócio entrega e testa se cada frase do anúncio é verdade.
+- **[Prompts de coragem](kit/prompts/04-coragem-e-capacidade.md)**: ajudam na carta, na conversa difícil e no primeiro negócio; a IA pergunta e a história continua sua.
+- **[6 prompts do que a IA não consegue](kit/prompts/05-o-que-a-ia-nao-consegue.md)**: separam o que é dado do que é vínculo, fazem perguntas e ajudam a contar a história que só você viveu.
+- **[O programa que monta o comercial](kit/motor/comercial.py)**: lê o roteiro, chama cada etapa e junta cenas, voz, legenda e música num vídeo deitado ou em pé.
+
+**O que vem junto**
+
+- **[Geradores de cena, tela e música](kit/motor)**: pedem imagens à Agnes e clipes à Agnes ou ao Kling, desenham o chat e a frase final e criam um piano simples.
+- **[Narração conferida](kit/motor/voz.py)**: gera a fala com a sua voz clonada, transcreve e refaz se ficar menos de 85% igual ao texto, em até três tentativas.
+- **[Playbook, o passo a passo](PLAYBOOK.md)**: leva da pasta vazia ao vídeo pronto, com a conferência de cada passo, o custo medido e os erros comuns.
+- **[Fontes da pesquisa](FONTES.md)**: reúne as matérias sobre marcas que usam a IA como vilã, para você conferir o que o guia afirma.
+
 ## Instalação técnica
 
 Pré-requisitos (versões testadas), custo medido, a árvore de arquivos e cada passo com a sua conferência estão no [PLAYBOOK.md](PLAYBOOK.md). Resumo:

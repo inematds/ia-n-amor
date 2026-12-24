@@ -48,6 +48,28 @@ Prerequisites: Python 3 + Pillow, ffmpeg (with libass), `AGNES_API_KEY` in a `.e
 (`npm i -g @klingai/cli-global` + `kling login`), a local TTS with your voice (we use
 [inemavox](https://github.com/inematds/inemavox) with Chatterbox). The soundtrack is generated in code (`trilha.py`); to use your own licensed music, save it as `obra/<id>/musica.wav`.
 
+## What’s in the kit
+
+This kit helps you turn your own story into a short commercial that moves people, using AI in production without pretending it feels anything. Here’s what you get:
+
+**The main pieces**
+
+- **[12 commercial scripts](kit/comerciais)**: give you the question typed into the chat, five scenes, the lines, and the final line. Copy one and adapt it to your own story.
+- **[12 ready-to-use prompt sheets](kit/prompts/comerciais)**: show you what to paste into the image and video generators for each scene, what to narrate, and what order to put everything in.
+- **[Script prompt (in Portuguese)](kit/prompts/01-roteiro-comercial.md)**: guides your AI as it writes a 30- to 40-second commercial that opens in the chat, runs through five scenes, and closes with a final line.
+- **[Image and motion prompts](kit/prompts/02-imagem-e-movimento.md)**: show you how to prompt each scene, keep faces consistent across scenes, and choose the right generator for each clip.
+- **[The villain AI in your project (in Portuguese)](kit/prompts/03-ia-vila-no-seu-projeto.md)**: helps you find what only your business can offer and check whether every line in the ad is true.
+- **[Prompts for what you never had the courage to do (in Portuguese)](kit/prompts/04-coragem-e-capacidade.md)**: help you write a letter, have a difficult conversation, or start your first business. The AI asks the questions, and the story stays yours.
+- **[6 prompts about what AI can't do (in Portuguese)](kit/prompts/05-o-que-a-ia-nao-consegue.md)**: help you tell the difference between data and human connection, ask questions, and guide you as you tell a story only you lived.
+- **[The program that assembles the commercial](kit/motor/comercial.py)**: reads the script, runs each step, and combines the scenes, narration, captions, and music into a horizontal or vertical video.
+
+**What else comes with the kit**
+
+- **[Scene, screen, and music generators](kit/motor)**: request images from Agnes and clips from Agnes or Kling, create the chat screen and final line, and make a simple piano track.
+- **[Narration checked against the script](kit/motor/voz.py)**: generates each line in your cloned voice, transcribes it, and tries again if it matches less than 85% of the script text, up to three attempts total.
+- **[Step-by-step playbook (in Portuguese)](PLAYBOOK.md)**: takes you from an empty folder to a finished video, with checks at every step, measured costs, and common mistakes.
+- **[Research sources (in Portuguese)](FONTES.md)**: collects articles about brands that cast AI as the villain so you can check the guide's claims.
+
 ## Technical installation
 
 Prerequisites (tested versions), measured cost, the file tree, and each step with its check are in [PLAYBOOK.md](PLAYBOOK.md). Summary:

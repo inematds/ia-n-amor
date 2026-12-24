@@ -48,6 +48,28 @@ Requisitos previos: Python 3 + Pillow, ffmpeg (con libass), `AGNES_API_KEY` en u
 (`npm i -g @klingai/cli-global` + `kling login`), un TTS local con tu voz (usamos
 [inemavox](https://github.com/inematds/inemavox) con Chatterbox). La banda sonora se genera en código (`trilha.py`); para usar tu propia música con licencia, guárdala en `obra/<id>/musica.wav`.
 
+## Qué incluye el kit
+
+Este kit te ayuda a hacer un comercial corto que emocione, con tu propia historia, usando la IA en la producción sin fingir que ella siente. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[12 guiones de comerciales](kit/comerciais)**: incluyen la pregunta en el chat, cinco escenas, los diálogos y la frase final. Puedes copiar uno y adaptarlo a tu historia.
+- **[12 fichas con prompts listos para copiar](kit/prompts/comerciais)**: te muestran, escena por escena, qué pegar en los generadores de imágenes y video, qué narrar y en qué orden montar las escenas.
+- **[Prompt de guion (en portugués)](kit/prompts/01-roteiro-comercial.md)**: guía a tu IA para escribir un comercial de 30 a 40 segundos que empieza en el chat y sigue con cinco escenas y una frase final.
+- **[Prompts de imagen y movimiento](kit/prompts/02-imagem-e-movimento.md)**: te enseñan a pedir cada escena, mantener el mismo rostro entre escenas y elegir el generador para cada clip.
+- **[La IA villana en tu proyecto (en portugués)](kit/prompts/03-ia-vila-no-seu-projeto.md)**: te ayuda a descubrir qué ofrece tu negocio que nadie más ofrece y a comprobar si cada frase del anuncio es cierta.
+- **[Prompts para lo que no tenías valor de hacer (en portugués)](kit/prompts/04-coragem-e-capacidade.md)**: te ayudan a escribir esa carta, tener una conversación difícil o dar el primer paso con tu negocio. La IA hace preguntas y la historia sigue siendo tuya.
+- **[6 prompts sobre lo que la IA no puede hacer (en portugués)](kit/prompts/05-o-que-a-ia-nao-consegue.md)**: distinguen los datos de los vínculos humanos, hacen preguntas y te ayudan a contar la historia que solo tú viviste.
+- **[El programa que monta el comercial](kit/motor/comercial.py)**: lee el guion, ejecuta cada paso y junta las escenas, la voz, los subtítulos y la música en un video horizontal o vertical.
+
+**Lo que también incluye**
+
+- **[Generadores de escenas, pantallas y música](kit/motor)**: le piden imágenes a Agnes y clips a Agnes o a Kling, crean la pantalla del chat y la de la frase final, y generan una pista sencilla de piano.
+- **[Narración verificada](kit/motor/voz.py)**: genera la narración con tu voz clonada, la transcribe y la vuelve a generar si la transcripción coincide en menos de un 85 % con el texto, con un máximo de tres intentos.
+- **[Playbook, el paso a paso (en portugués)](PLAYBOOK.md)**: te lleva de una carpeta vacía al video terminado y te muestra cómo revisar cada paso, cuánto costó el proceso y cuáles son los errores más comunes.
+- **[Fuentes de la investigación (en portugués)](FONTES.md)**: reúne artículos sobre marcas que usan la IA como villana, para que puedas comprobar lo que afirma la guía.
+
 ## Instalación técnica
 
 Los requisitos previos (versiones probadas), el costo medido, el árbol de archivos y cada paso con su verificación están en el [PLAYBOOK.md](PLAYBOOK.md). Resumen:
