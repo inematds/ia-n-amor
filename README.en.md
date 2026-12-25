@@ -48,6 +48,14 @@ Prerequisites: Python 3 + Pillow, ffmpeg (with libass), `AGNES_API_KEY` in a `.e
 (`npm i -g @klingai/cli-global` + `kling login`), a local TTS with your voice (we use
 [inemavox](https://github.com/inematds/inemavox) with Chatterbox). The soundtrack is generated in code (`trilha.py`); to use your own licensed music, save it as `obra/<id>/musica.wav`.
 
+## How much it costs
+
+The guide and the kit are free. You need a Claude Code or Codex subscription; Agnes charged nothing when measured on 12/04/2026. You only pay for Kling if you want faces in motion: 8 credits per second of video. Check the price on the official site.
+
+- **🧠 AI:** The AI from your subscription helps write the script and run the programs. This uses up your plan's limit.
+- **⚙️ Software, no AI:** Cloned voice, speech check, chat screen, music and assembly run on your computer, with no charge per use.
+- **🔌 External service:** Agnes: free, with a quota and a slow queue. Kling: spends credits from your subscription. ElevenLabs: optional voice, may charge per use.
+
 ## What’s in the kit
 
 This kit helps you turn your own story into a short commercial that moves people, using AI in production without pretending it feels anything. Here’s what you get:

@@ -637,6 +637,29 @@
 <pre id="pr6">Help me make a 30-second commercial for [what you sell]. First ask me: what is the story only I have with this product (who taught me, a customer who left a mark, a hard day). Then write 5 short scenes with one line of narration each, ending like this: &quot;AI knows ___. But it doesn't know ___.&quot; Use only what I tell you.</pre>
   </div>
 </div></section>
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free. You need a Claude Code or Codex subscription; Agnes charged nothing when measured on 12/04/2026. You only pay for Kling if you want faces in motion: 8 credits per second of video. Check the price on the official site.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>The AI from your subscription helps write the script and run the programs. This uses up your plan's limit.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>Cloned voice, speech check, chat screen, music and assembly run on your computer, with no charge per use.</p></div>
+<div class="cu-c"><h3>🔌 External service</h3><p>Agnes: free, with a quota and a slow queue. Kling: spends credits from your subscription. ElevenLabs: optional voice, may charge per use.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Write the script with the kit's prompt</td><td data-l="Who does it">🧠 AI from your subscription</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model of the open session</td></tr>
+<tr><td data-l="Step">Generate the model faces and the scene images</td><td data-l="Who does it">🔌 Agnes</td><td data-l="What it uses">free</td><td data-l="Where to change the model">fixed in the code</td></tr>
+<tr><td data-l="Step">Narrate with your voice and check the speech</td><td data-l="Who does it">⚙️ voice program on your computer</td><td data-l="What it uses">nothing; ElevenLabs, if you choose it, may charge per use</td><td data-l="Where to change the model"><code>VOZ_MOTOR</code>; in ElevenLabs, <code>ELEVEN_MODELO</code></td></tr>
+<tr><td data-l="Step">Animate objects and details</td><td data-l="Who does it">🔌 Agnes</td><td data-l="What it uses">free, with a quota</td><td data-l="Where to change the model">fixed in the code, in <code>VIDEO_MODEL</code></td></tr>
+<tr><td data-l="Step">Animate faces and gestures (optional)</td><td data-l="Who does it">🔌 Kling</td><td data-l="What it uses">8 credits per second</td><td data-l="Where to change the model">fixed in the code, in <code>MODELO</code></td></tr>
+<tr><td data-l="Step">Create the piano music</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Assemble the video with captions and music</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+<tr><td data-l="Step">Watch the video and redo only the scene that came out wrong</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing to watch; redoing in Kling spends credits</td><td data-l="Where to change the model">doesn't use a model</td></tr>
+</table></div>
+<p class="cu-n">What drives up the cost is animating more scenes in Kling; to avoid spending credits, use the <code>--modo imagens</code> option, which assembles the video with still images and camera movement.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Before you start</p>
   <h2>What you need, and what the kit doesn't promise</h2>
