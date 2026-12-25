@@ -2,6 +2,56 @@
  "versao": 1,
  "videos": [
   {
+   "id": "bDGSfTEG34g",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "A IA calcula o tempo. O topo, só você sente | IA não é amor",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
+   "id": "T3P1B9uSe5c",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "A IA montou o treino. Ela enfrentou o medo | IA não é amor: A onda",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
+   "id": "JECxZomBWU8",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "A IA calcula o risco. A coragem é sua | O primeiro salto",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
+   "id": "H9XqtZ93c9U",
+   "tipo": "exemplo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "A IA montou o treino. Ela enfrentou o medo | IA não é amor: A onda",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
+   "id": "59xAEX7pZoU",
+   "tipo": "exemplo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "A IA calcula o risco. A coragem é sua | O primeiro salto",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "tYiJXhHUeUQ",
    "tipo": "exemplo",
    "formato": "16:9",
@@ -47,56 +97,6 @@
    "formato": "16:9",
    "idioma": "pt",
    "titulo": "Ciúme: uma conversa no lugar de uma briga | IA não é amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "kkftEQ_RdaQ",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "A IA lista os sinais. O frio na barriga é seu | O primeiro amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "it7ztSfli2U",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "Ciúme: uma conversa no lugar de uma briga | IA não é amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "iUpNn-qiqb4",
-   "tipo": "exemplo",
-   "formato": "16:9",
-   "idioma": "pt",
-   "titulo": "Ciúme: uma conversa no lugar de uma briga | IA não é amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "fPnHRpjUJt8",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "O talento era da Dona Cida. A IA só abriu a porta | IA não é amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "cwZ_gzZwNzQ",
-   "tipo": "exemplo",
-   "formato": "16:9",
-   "idioma": "pt",
-   "titulo": "A IA escreve a mensagem. A coragem é sua | IA não é amor",
    "data": "2026-12-24",
    "canal": "",
    "fonte": "auto"
