@@ -2,6 +2,26 @@
  "versao": 1,
  "videos": [
   {
+   "id": "qNKKX1Qq-_c",
+   "tipo": "exemplo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "A IA montou o treino. Ela enfrentou o medo | IA não é amor: A onda",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
+   "id": "h1s22gtjegA",
+   "tipo": "exemplo",
+   "formato": "16:9",
+   "idioma": "pt",
+   "titulo": "A IA calcula o tempo. O topo, só você sente | IA não é amor",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "bDGSfTEG34g",
    "tipo": "exemplo",
    "formato": "9:16",
@@ -12,11 +32,31 @@
    "fonte": "auto"
   },
   {
+   "id": "a0gB95y3F9g",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "A IA montou o treino. Ela enfrentou o medo | IA não é amor: A onda",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
    "id": "T3P1B9uSe5c",
    "tipo": "exemplo",
    "formato": "9:16",
    "idioma": "pt",
    "titulo": "A IA montou o treino. Ela enfrentou o medo | IA não é amor: A onda",
+   "data": "2026-12-25",
+   "canal": "",
+   "fonte": "auto"
+  },
+  {
+   "id": "M-EuLxjBcZQ",
+   "tipo": "exemplo",
+   "formato": "9:16",
+   "idioma": "pt",
+   "titulo": "A IA calcula o risco. A coragem é sua | O primeiro salto",
    "data": "2026-12-25",
    "canal": "",
    "fonte": "auto"
@@ -42,7 +82,7 @@
    "fonte": "auto"
   },
   {
-   "id": "59xAEX7pZoU",
+   "id": "EDY76az-3kI",
    "tipo": "exemplo",
    "formato": "16:9",
    "idioma": "pt",
@@ -52,52 +92,12 @@
    "fonte": "auto"
   },
   {
-   "id": "tYiJXhHUeUQ",
-   "tipo": "exemplo",
-   "formato": "16:9",
-   "idioma": "pt",
-   "titulo": "O primeiro bilhete do Seu Antônio | A IA ensina as letras. O amor é seu",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "tOlEzW2gMWM",
-   "tipo": "exemplo",
-   "formato": "16:9",
-   "idioma": "pt",
-   "titulo": "O talento era da Dona Cida. A IA só abriu a porta | IA não é amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "rKk_k7foOYs",
+   "id": "AjyN1pEoyPA",
    "tipo": "exemplo",
    "formato": "9:16",
    "idioma": "pt",
-   "titulo": "O primeiro bilhete do Seu Antônio | A IA ensina as letras. O amor é seu",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "rFoaumDDHCg",
-   "tipo": "exemplo",
-   "formato": "9:16",
-   "idioma": "pt",
-   "titulo": "A IA escreve a mensagem. A coragem é sua | IA não é amor",
-   "data": "2026-12-24",
-   "canal": "",
-   "fonte": "auto"
-  },
-  {
-   "id": "nqJaOPYTWqo",
-   "tipo": "exemplo",
-   "formato": "16:9",
-   "idioma": "pt",
-   "titulo": "Ciúme: uma conversa no lugar de uma briga | IA não é amor",
-   "data": "2026-12-24",
+   "titulo": "A IA calcula o tempo. O topo, só você sente | IA não é amor",
+   "data": "2026-12-25",
    "canal": "",
    "fonte": "auto"
   }
